@@ -1,0 +1,427 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  TEACHER
+  PROCTOR
+  STUDENT
+}
+
+enum QuestionType {
+  SINGLE_MCQ
+  MULTI_MCQ
+  TRUE_FALSE
+  NUMERIC
+  SHORT_TEXT
+  ESSAY
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum ExamStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AttemptStatus {
+  ACTIVE
+  PAUSED
+  SUBMITTED
+  AUTO_SUBMITTED
+  TERMINATED
+}
+
+enum ReviewStatus {
+  PENDING
+  CLEARED
+  SUSPICIOUS
+  INVALIDATED
+}
+
+enum EventSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ProctorActionType {
+  WARN
+  PAUSE
+  RESUME
+  EXTEND_TIME
+  FLAG
+  TERMINATE
+  SNAPSHOT_BURST
+}
+
+enum ReEvaluationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  name                String
+  email               String   @unique
+  passwordHash        String
+  role                UserRole @default(STUDENT)
+  mustChangePassword  Boolean  @default(false)
+  isActive            Boolean  @default(true)
+  failedLoginAttempts Int      @default(0)
+  lockedUntil         DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  batchMembers       BatchMember[]
+  refreshTokens      RefreshToken[]
+  createdQuestions   Question[]           @relation("QuestionAuthor")
+  createdExams       Exam[]               @relation("ExamAuthor")
+  attempts           Attempt[]
+  accommodations     ExamAccommodation[]
+  proctorActions     ProctorAction[]      @relation("ProctorActor")
+  reviewedAttempts   Attempt[]            @relation("AttemptReviewer")
+  gradeHistory       GradeHistory[]       @relation("Grader")
+  reEvaluationReqs   ReEvaluationRequest[] @relation("ReEvalRequester")
+  auditLogs          AuditLog[]
+
+  @@index([role, isActive])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Batch {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  members     BatchMember[]
+  examBatches ExamBatch[]
+}
+
+model BatchMember {
+  id       String   @id @default(cuid())
+  batchId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  batch Batch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([batchId, userId])
+  @@index([userId])
+}
+
+model Question {
+  id            String       @id @default(cuid())
+  type          QuestionType
+  text          String
+  imageUrl      String?
+  options       Json         @default("[]")
+  correctAnswer Json
+  marks         Float
+  negativeMarks Float        @default(0)
+  difficulty    Difficulty   @default(MEDIUM)
+  subject       String
+  tags          String[]
+  explanation   String?
+  rubric        String?
+  isArchived    Boolean      @default(false)
+  createdById   String
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  createdBy     User           @relation("QuestionAuthor", fields: [createdById], references: [id])
+  examQuestions ExamQuestion[]
+  answers       Answer[]
+
+  @@index([subject, difficulty, isArchived])
+  @@index([type])
+}
+
+model Exam {
+  id                String     @id @default(cuid())
+  title             String
+  description       String
+  instructions      String
+  status            ExamStatus @default(DRAFT)
+  startTime         DateTime
+  endTime           DateTime
+  durationMinutes   Int
+  passPercent       Float      @default(50)
+  maxAttempts       Int        @default(1)
+  shuffleQuestions  Boolean    @default(true)
+  shuffleOptions    Boolean    @default(true)
+  proctorPreset     String     @default("MEDIUM")
+  proctorConfig     Json
+  resultsReleased   Boolean    @default(false)
+  resultsReleasedAt DateTime?
+  createdById       String
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  createdBy      User                @relation("ExamAuthor", fields: [createdById], references: [id])
+  sections       ExamSection[]
+  examQuestions  ExamQuestion[]
+  examBatches    ExamBatch[]
+  accommodations ExamAccommodation[]
+  attempts       Attempt[]
+
+  @@index([status, startTime, endTime])
+}
+
+model ExamSection {
+  id          String  @id @default(cuid())
+  examId      String
+  title       String
+  description String?
+  order       Int
+  poolRules   Json?
+
+  exam          Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  examQuestions ExamQuestion[]
+
+  @@index([examId, order])
+}
+
+model ExamQuestion {
+  id            String @id @default(cuid())
+  examId        String
+  sectionId     String
+  questionId    String
+  order         Int
+  marksOverride Float?
+
+  exam     Exam        @relation(fields: [examId], references: [id], onDelete: Cascade)
+  section  ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Restrict)
+
+  @@unique([examId, questionId])
+  @@index([sectionId, order])
+}
+
+model ExamBatch {
+  id      String @id @default(cuid())
+  examId  String
+  batchId String
+
+  exam  Exam  @relation(fields: [examId], references: [id], onDelete: Cascade)
+  batch Batch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, batchId])
+  @@index([batchId])
+}
+
+model ExamAccommodation {
+  id                 String   @id @default(cuid())
+  examId             String
+  userId             String
+  extraTimePercent   Int      @default(0)
+  waiveWebcam        Boolean  @default(false)
+  waiveMicrophone    Boolean  @default(false)
+  waiveFullscreen    Boolean  @default(false)
+  notes              String?
+  createdAt          DateTime @default(now())
+
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, userId])
+}
+
+model Attempt {
+  id                String        @id @default(cuid())
+  examId            String
+  userId            String
+  attemptNumber     Int           @default(1)
+  status            AttemptStatus @default(ACTIVE)
+  startedAt         DateTime      @default(now())
+  submittedAt       DateTime?
+  pausedAt          DateTime?
+  pausedMs          Int           @default(0)
+  extraTimeMs       Int           @default(0)
+  lastHeartbeatAt   DateTime      @default(now())
+  activeSessionId   String
+  paperSeed         Int
+  paperJson         Json
+  score             Float?
+  maxScore          Float
+  riskScore         Int           @default(0)
+  violationCount    Int           @default(0)
+  reviewStatus      ReviewStatus  @default(PENDING)
+  reviewComment     String?
+  reviewedById      String?
+  reviewedAt        DateTime?
+  consentAt         DateTime
+  systemCheckJson   Json
+  receiptId         String?       @unique
+  ipAddress         String?
+  userAgent         String?
+
+  exam           Exam                  @relation(fields: [examId], references: [id], onDelete: Cascade)
+  user           User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy     User?                 @relation("AttemptReviewer", fields: [reviewedById], references: [id])
+  answers        Answer[]
+  proctorEvents  ProctorEvent[]
+  snapshots      Snapshot[]
+  proctorActions ProctorAction[]
+  reEvaluations  ReEvaluationRequest[]
+
+  @@unique([examId, userId, attemptNumber])
+  @@index([examId, status])
+  @@index([userId, status])
+  @@index([riskScore])
+}
+
+model Answer {
+  id             String   @id @default(cuid())
+  attemptId      String
+  questionId     String
+  response       Json?
+  flagged        Boolean  @default(false)
+  timeSpentMs    Int      @default(0)
+  awardedMarks   Float?
+  autoGraded     Boolean  @default(false)
+  graderComment  String?
+  savedAt        DateTime @default(now())
+
+  attempt      Attempt        @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question     Question       @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  gradeHistory GradeHistory[]
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+}
+
+model GradeHistory {
+  id            String   @id @default(cuid())
+  answerId      String
+  gradedById    String
+  previousMarks Float?
+  newMarks      Float
+  comment       String?
+  createdAt     DateTime @default(now())
+
+  answer   Answer @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  gradedBy User   @relation("Grader", fields: [gradedById], references: [id])
+
+  @@index([answerId, createdAt])
+}
+
+model ProctorEvent {
+  id        String        @id @default(cuid())
+  attemptId String
+  type      String
+  severity  EventSeverity
+  metadata  Json?
+  createdAt DateTime      @default(now())
+
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, createdAt])
+  @@index([type])
+}
+
+model Snapshot {
+  id             String   @id @default(cuid())
+  attemptId      String
+  objectKey      String
+  url            String
+  reason         String   @default("PERIODIC")
+  faceCount      Int      @default(1)
+  proctorEventId String?
+  sizeBytes      Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, createdAt])
+}
+
+model ProctorAction {
+  id        String            @id @default(cuid())
+  attemptId String
+  proctorId String
+  action    ProctorActionType
+  reason    String
+  metadata  Json?
+  createdAt DateTime          @default(now())
+
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  proctor User    @relation("ProctorActor", fields: [proctorId], references: [id])
+
+  @@index([attemptId, createdAt])
+}
+
+model ReEvaluationRequest {
+  id          String             @id @default(cuid())
+  attemptId   String
+  questionId  String
+  studentId   String
+  reason      String
+  status      ReEvaluationStatus @default(PENDING)
+  resolution  String?
+  resolvedBy  String?
+  createdAt   DateTime           @default(now())
+  resolvedAt  DateTime?
+
+  attempt Attempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  student User    @relation("ReEvalRequester", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId, status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  actorRole UserRole
+  action    String
+  entity    String
+  entityId  String
+  before    Json?
+  after     Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([action, createdAt])
+}
+
+model SystemSetting {
+  id                                  String   @id @default("global")
+  institutionName                     String   @default("ExamGuard Academic Testing")
+  logoText                            String   @default("ExamGuard")
+  retentionDays                       Int      @default(30)
+  graceWindowSeconds                  Int      @default(15)
+  allowStudentSelfRegistration        Boolean  @default(true)
+  requireAdminApprovalForRegistration Boolean  @default(false)
+  defaultProctorPreset                String   @default("MEDIUM")
+  emailTemplates                      Json
+  updatedAt                           DateTime @updatedAt
+}

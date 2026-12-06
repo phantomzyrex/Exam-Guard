@@ -1,0 +1,6 @@
+{
+  "name": "ExamGuard",
+  "description": "Online examination and proctoring platform with server-authoritative timers, randomized papers, live webcam and browser monitoring, auto and manual grading, and analytics.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
