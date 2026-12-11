@@ -224,7 +224,7 @@ export function GradingPage() {
                     onClick={() => setActiveIdx(idx)}
                     className={`w-full text-left p-3.5 transition-colors cursor-pointer ${
                       idx === activeIdx
-                        ? 'bg-blue-50 dark:bg-blue-950/50'
+                        ? 'bg-[#E5F9F2] dark:bg-[#47E2B5]/15'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                     }`}
                   >
@@ -266,7 +266,7 @@ export function GradingPage() {
                     </div>
 
                     <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-                      <h3 className="text-xs font-semibold text-blue-700 dark:text-blue-400 mb-1.5">Grading Rubric</h3>
+                      <h3 className="text-xs font-semibold text-[#0E7C5D] dark:text-[#47E2B5] mb-1.5">Grading Rubric</h3>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{currentItem.rubric}</p>
                     </div>
                   </Surface>

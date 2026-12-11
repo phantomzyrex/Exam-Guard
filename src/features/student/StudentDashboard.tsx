@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Clock, ShieldCheck, ArrowRight, FileCheck2, Calendar, TrendingUp } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { motion } from 'motion/react';
 import { apiFetch } from '../../lib/api';
 import { AppShell } from '../../components/layout/AppShell';
 import { Button, EmptyState, SkeletonRows, Surface } from '../../components/ui/Primitives';
+import { SPRING_SNAPPY, StaggerContainer, StaggerItem } from '../../components/ui/MotionPrimitives';
 import { formatDateTime } from '../../lib/cn';
 import type { Accommodation, ProctorConfig } from '../../shared/types';
 
@@ -100,48 +102,65 @@ export function StudentDashboard() {
     >
       <div className="space-y-8">
         {/* Top Summary Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Surface className="p-5">
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Available Now</div>
-            <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{liveCount}</div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Active exam windows</div>
-          </Surface>
-          <Surface className="p-5">
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Upcoming</div>
-            <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{upcomingCount}</div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Scheduled assessments</div>
-          </Surface>
-          <Surface className="p-5">
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Completed</div>
-            <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{completedCount}</div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Submitted exams</div>
-          </Surface>
-          <Surface className="p-5">
-            <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Average Score</div>
-            <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-blue-700 dark:text-blue-400">
-              {perfQuery.data ? `${perfQuery.data.averagePercent}%` : '—'}
-            </div>
-            <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Across released results</div>
-          </Surface>
-        </div>
+        <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <StaggerItem>
+            <Surface className="p-5 h-full">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Available Now</div>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{liveCount}</div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Active exam windows</div>
+            </Surface>
+          </StaggerItem>
+          <StaggerItem>
+            <Surface className="p-5 h-full">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Upcoming</div>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{upcomingCount}</div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Scheduled assessments</div>
+            </Surface>
+          </StaggerItem>
+          <StaggerItem>
+            <Surface className="p-5 h-full">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Completed</div>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white">{completedCount}</div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Submitted exams</div>
+            </Surface>
+          </StaggerItem>
+          <StaggerItem>
+            <Surface className="p-5 h-full">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">Average Score</div>
+              <div className="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#0E7C5D] dark:text-[#47E2B5]">
+                {perfQuery.data ? `${perfQuery.data.averagePercent}%` : '—'}
+              </div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Across released results</div>
+            </Surface>
+          </StaggerItem>
+        </StaggerContainer>
 
         {/* Filter Bar & Exam List */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Assigned Assessments</h2>
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#E4F2EC] dark:bg-[#1B2329] border border-[#D4E6DF] dark:border-[#26323B]">
               {(['ALL', 'LIVE', 'UPCOMING', 'COMPLETED'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     filter === tab
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                      ? 'text-[#141A1F] font-semibold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  {tab === 'ALL' ? 'All Exams' : tab === 'LIVE' ? 'Live Now' : tab === 'UPCOMING' ? 'Upcoming' : 'Completed'}
+                  {filter === tab && (
+                    <motion.span
+                      layoutId="student-filter-tab"
+                      transition={SPRING_SNAPPY}
+                      className="absolute inset-0 rounded-md bg-[#47E2B5] shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {tab === 'ALL' ? 'All Exams' : tab === 'LIVE' ? 'Live Now' : tab === 'UPCOMING' ? 'Upcoming' : 'Completed'}
+                  </span>
                 </button>
               ))}
             </div>
@@ -155,13 +174,14 @@ export function StudentDashboard() {
               description="There are no assessments matching the selected status filter."
             />
           ) : (
-            <div className="space-y-3">
+            <StaggerContainer key={filter} className="space-y-3">
               {filtered.map((exam) => (
-                <Surface key={exam.id} className="p-5 sm:p-6">
+                <StaggerItem key={exam.id}>
+                <Surface className="p-5 sm:p-6 transition-shadow hover:shadow-md">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div className="space-y-2 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="font-semibold text-blue-700 dark:text-blue-400">
+                        <span className="font-semibold text-[#0E7C5D] dark:text-[#47E2B5]">
                           {exam.bucket === 'LIVE' ? 'Live Window' : exam.bucket === 'UPCOMING' ? 'Upcoming' : 'Completed'}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -242,8 +262,9 @@ export function StudentDashboard() {
                     </div>
                   </div>
                 </Surface>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           )}
         </section>
 
@@ -254,7 +275,7 @@ export function StudentDashboard() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                    <TrendingUp className="w-4 h-4 text-[#0E7C5D] dark:text-[#47E2B5]" />
                     Performance Trend
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">Score percentage across your completed exams</p>
@@ -263,11 +284,11 @@ export function StudentDashboard() {
               <div className="h-56 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={perfQuery.data.trend}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#D4E6DF" />
                     <XAxis dataKey="examTitle" tick={{ fontSize: 11 }} tickFormatter={(v: string) => v.slice(0, 14)} />
                     <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
                     <Tooltip formatter={(val) => [`${val}%`, 'Score']} />
-                    <Area type="monotone" dataKey="percent" stroke="#1D4ED8" fill="#1D4ED8" fillOpacity={0.12} strokeWidth={2} />
+                    <Area type="monotone" dataKey="percent" stroke="#0E7C5D" fill="#47E2B5" fillOpacity={0.28} strokeWidth={2.5} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>

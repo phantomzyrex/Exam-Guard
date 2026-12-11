@@ -392,7 +392,7 @@ export function SystemCheckPage() {
                 </div>
                 <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div
-                    className="h-full bg-blue-600 transition-all duration-75"
+                    className="h-full bg-[#26C296] transition-all duration-75"
                     style={{ width: `${micLevel}%` }}
                   />
                 </div>
@@ -403,7 +403,7 @@ export function SystemCheckPage() {
           {/* Right: Monitoring Consent & Start */}
           <Surface className="lg:col-span-5 p-6 space-y-5">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-5 h-5 text-[#0E7C5D] dark:text-[#47E2B5] shrink-0 mt-0.5" />
               <div>
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">2. Monitoring Consent</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -458,7 +458,7 @@ export function SystemCheckPage() {
                 type="checkbox"
                 checked={consentChecked}
                 onChange={(e) => setConsentChecked(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0E7C5D] focus:ring-[#47E2B5]"
               />
               <span className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                 I understand the monitoring scope, data retention window, and examination rules, and I explicitly consent to start this timed session.

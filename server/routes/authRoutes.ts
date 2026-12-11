@@ -97,7 +97,7 @@ router.post('/login', (req, res) => {
 router.post('/register', (req, res) => {
   const db = getDb();
   if (!db.settings.allowStudentSelfRegistration) {
-    sendError(res, 403, 'REGISTRATION_DISABLED', 'Student self-registration is currently disabled.');
+    sendError(res, 403, 'REGISTRATION_DISABLED', 'Self-registration is currently disabled.');
     return;
   }
 
@@ -113,13 +113,14 @@ router.post('/register', (req, res) => {
     return;
   }
 
+  const role: 'STUDENT' | 'TEACHER' = parsed.data.role === 'TEACHER' ? 'TEACHER' : 'STUDENT';
   const isActive = !db.settings.requireAdminApprovalForRegistration;
   const user = {
     id: newId('usr'),
     name: parsed.data.name.trim(),
     email,
     passwordHash: bcrypt.hashSync(parsed.data.password, 10),
-    role: 'STUDENT' as const,
+    role,
     mustChangePassword: false,
     isActive,
     failedLoginAttempts: 0,
@@ -128,22 +129,24 @@ router.post('/register', (req, res) => {
   };
   db.users.push(user);
 
-  const targetBatchId = parsed.data.batchId || db.batches[0]?.id;
-  if (targetBatchId && db.batches.some((b) => b.id === targetBatchId)) {
-    db.batchMembers.push({
-      id: newId('bm'),
-      batchId: targetBatchId,
-      userId: user.id,
-      joinedAt: new Date().toISOString(),
-    });
+  if (role === 'STUDENT') {
+    const targetBatchId = parsed.data.batchId || db.batches[0]?.id;
+    if (targetBatchId && db.batches.some((b) => b.id === targetBatchId)) {
+      db.batchMembers.push({
+        id: newId('bm'),
+        batchId: targetBatchId,
+        userId: user.id,
+        joinedAt: new Date().toISOString(),
+      });
+    }
   }
 
   persistDb();
   recordAudit({
     actorId: user.id,
     actorName: user.name,
-    actorRole: 'STUDENT',
-    action: 'STUDENT_REGISTERED',
+    actorRole: role,
+    action: role === 'TEACHER' ? 'TEACHER_REGISTERED' : 'STUDENT_REGISTERED',
     entity: 'User',
     entityId: user.id,
     ip: getClientIp(req),

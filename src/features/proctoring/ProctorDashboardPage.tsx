@@ -15,12 +15,17 @@ import {
   X,
   OctagonX,
   ExternalLink,
+  Users,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { apiFetch } from '../../lib/api';
 import { getProctorSocket } from '../../lib/socket';
+import { useAuthStore } from '../../store/authStore';
 import { useUiStore } from '../../store/uiStore';
 import { AppShell } from '../../components/layout/AppShell';
 import { Button, EmptyState, Input, Modal, RiskRing, Select, SkeletonRows, Surface } from '../../components/ui/Primitives';
+import { EASE_SMOOTH, StaggerContainer, StaggerItem } from '../../components/ui/MotionPrimitives';
+import { ExamBatchModal } from '../../components/modals/ExamBatchModal';
 import { cn, formatDateTime, formatDurationMs } from '../../lib/cn';
 import { getRiskTier, PROCTOR_EVENT_WEIGHTS } from '../../shared/constants';
 import type { ProctorAction, ProctorActionType, ProctorEvent, Snapshot } from '../../shared/types';
@@ -75,6 +80,7 @@ function playAlertTone() {
 
 export function ProctorDashboardPage() {
   const queryClient = useQueryClient();
+  const user = useAuthStore((s) => s.user);
   const addToast = useUiStore((s) => s.addToast);
 
   const [examFilter, setExamFilter] = useState('');
@@ -83,6 +89,7 @@ export function ProctorDashboardPage() {
   const [includeCompleted, setIncludeCompleted] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [selectedAttemptId, setSelectedAttemptId] = useState<string | null>(null);
+  const [batchModalOpen, setBatchModalOpen] = useState(false);
 
   const [actionModal, setActionModal] = useState<{ attemptId: string; studentName: string; action: ProctorActionType } | null>(null);
   const [actionMessage, setActionMessage] = useState('');
@@ -187,15 +194,31 @@ export function ProctorDashboardPage() {
     }
   };
 
+  const activeExamForBatchModal = useMemo(() => {
+    const exams = examsQuery.data?.exams ?? [];
+    if (examFilter) return exams.find((e) => e.id === examFilter) ?? exams[0] ?? null;
+    const firstLiveExamId = liveQuery.data?.sessions[0]?.examId;
+    if (firstLiveExamId) return exams.find((e) => e.id === firstLiveExamId) ?? exams[0] ?? null;
+    return exams[0] ?? null;
+  }, [examFilter, examsQuery.data?.exams, liveQuery.data?.sessions]);
+
   return (
     <AppShell
       title="Live Proctoring Console"
       breadcrumb="Proctor Workspace / Real-Time Sessions"
       primaryAction={
-        <Button variant="outline" size="sm" onClick={() => setSoundEnabled((v) => !v)}>
-          {soundEnabled ? <Volume2 className="w-4 h-4 text-blue-700" /> : <VolumeX className="w-4 h-4" />}
-          {soundEnabled ? 'Alert Sound On' : 'Alert Sound Off'}
-        </Button>
+        <div className="flex items-center gap-2">
+          {activeExamForBatchModal && (
+            <Button variant="secondary" size="sm" onClick={() => setBatchModalOpen(true)}>
+              <Users className="w-4 h-4" />
+              Session Batches
+            </Button>
+          )}
+          <Button variant="outline" size="sm" onClick={() => setSoundEnabled((v) => !v)}>
+            {soundEnabled ? <Volume2 className="w-4 h-4 text-[#0E7C5D] dark:text-[#47E2B5]" /> : <VolumeX className="w-4 h-4" />}
+            {soundEnabled ? 'Alert Sound On' : 'Alert Sound Off'}
+          </Button>
+        </div>
       }
     >
       <div className="space-y-6">
@@ -247,7 +270,7 @@ export function ProctorDashboardPage() {
               type="checkbox"
               checked={includeCompleted}
               onChange={(e) => setIncludeCompleted(e.target.checked)}
-              className="rounded border-slate-300 text-blue-700"
+              className="rounded border-slate-300 text-[#0E7C5D]"
             />
             Show completed attempts for review
           </label>
@@ -262,17 +285,17 @@ export function ProctorDashboardPage() {
             description="Active student examination sessions appear here in real time. Toggle 'Show completed attempts' to review finished sessions."
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {sessions.map((s) => {
               const isActive = s.status === 'ACTIVE' || s.status === 'PAUSED';
               return (
-                <Surface
-                  key={s.attemptId}
-                  className={cn(
-                    'overflow-hidden flex flex-col transition-colors',
-                    selectedAttemptId === s.attemptId && 'ring-2 ring-blue-600'
-                  )}
-                >
+                <StaggerItem key={s.attemptId}>
+                  <Surface
+                    className={cn(
+                      'overflow-hidden flex flex-col h-full transition-all hover:shadow-md',
+                      selectedAttemptId === s.attemptId && 'ring-2 ring-[#47E2B5]'
+                    )}
+                  >
                   {/* Snapshot Thumbnail */}
                   <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden">
                     {s.latestSnapshotUrl ? (
@@ -384,17 +407,32 @@ export function ProctorDashboardPage() {
                     </div>
                   </div>
                 </Surface>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
         )}
       </div>
 
       {/* Slide-Over Student Timeline & Controls Drawer */}
-      {selectedAttemptId && (
-        <div className="fixed inset-0 z-40 flex justify-end">
-          <div className="fixed inset-0 bg-slate-950/40" onClick={() => setSelectedAttemptId(null)} />
-          <aside className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 h-full flex flex-col shadow-2xl">
+      <AnimatePresence>
+        {selectedAttemptId && (
+          <div className="fixed inset-0 z-40 flex justify-end">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-slate-950/45 backdrop-blur-[1px]"
+              onClick={() => setSelectedAttemptId(null)}
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: EASE_SMOOTH }}
+              className="relative z-10 w-full max-w-lg bg-white dark:bg-[#1B2329] border-l border-[#D4E6DF] dark:border-[#26323B] h-full flex flex-col shadow-2xl"
+            >
             <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
                 <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -555,9 +593,10 @@ export function ProctorDashboardPage() {
                 </>
               ) : null}
             </div>
-          </aside>
-        </div>
-      )}
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Action Dialog (Warn / Extend Time / Terminate) */}
       <Modal
@@ -631,6 +670,14 @@ export function ProctorDashboardPage() {
           </form>
         )}
       </Modal>
+      {/* Exam Session Batch & Roster Modal */}
+      <ExamBatchModal
+        examId={activeExamForBatchModal?.id ?? null}
+        examTitle={activeExamForBatchModal?.title}
+        open={batchModalOpen}
+        onClose={() => setBatchModalOpen(false)}
+        readOnly={user?.role === 'PROCTOR'}
+      />
     </AppShell>
   );
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Download, AlertTriangle, ExternalLink } from 'lucide-react';
+import { Download, AlertTriangle, ExternalLink, FileText } from 'lucide-react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -15,6 +15,7 @@ import { apiFetch, downloadAuthenticatedFile } from '../../lib/api';
 import { AppShell } from '../../components/layout/AppShell';
 import { Button, EmptyState, Select, SkeletonRows, Surface } from '../../components/ui/Primitives';
 import { useUiStore } from '../../store/uiStore';
+import { PerformancePdfModal } from './PerformancePdfModal';
 
 interface ExamAnalyticsData {
   examId: string;
@@ -85,6 +86,7 @@ export function AnalyticsPage() {
   const addToast = useUiStore((s) => s.addToast);
   const [selectedExamId, setSelectedExamId] = useState('exam-os-final');
   const [tab, setTab] = useState<'OVERVIEW' | 'QUESTIONS' | 'INTEGRITY' | 'SIMILARITY'>('OVERVIEW');
+  const [pdfModalOpen, setPdfModalOpen] = useState(false);
 
   const examsQuery = useQuery({
     queryKey: ['exams-list'],
@@ -131,10 +133,16 @@ export function AnalyticsPage() {
       title="Exam & Integrity Analytics"
       breadcrumb="Analytics / Psychometrics & Proctoring"
       primaryAction={
-        <Button variant="outline" size="sm" onClick={handleCsvExport}>
-          <Download className="w-4 h-4" />
-          Export Results CSV
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button size="sm" onClick={() => setPdfModalOpen(true)}>
+            <FileText className="w-4 h-4" />
+            Performance PDF (4 Graphs)
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleCsvExport}>
+            <Download className="w-4 h-4" />
+            Export CSV
+          </Button>
+        </div>
       }
     >
       <div className="space-y-6">
@@ -233,7 +241,7 @@ export function AnalyticsPage() {
                         <XAxis dataKey="range" tick={{ fontSize: 11 }} />
                         <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                         <Tooltip />
-                        <Bar dataKey="count" name="Students" fill="#1D4ED8" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="count" name="Students" fill="#26C296" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -248,7 +256,7 @@ export function AnalyticsPage() {
                         <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 11 }} />
                         <YAxis type="category" dataKey="title" width={130} tick={{ fontSize: 11 }} />
                         <Tooltip formatter={(v) => [`${v}%`, 'Avg Accuracy']} />
-                        <Bar dataKey="avgPercent" fill="#0F172A" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="avgPercent" fill="#192024" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -427,6 +435,13 @@ export function AnalyticsPage() {
           ) : null
         )}
       </div>
+
+      <PerformancePdfModal
+        open={pdfModalOpen}
+        onClose={() => setPdfModalOpen(false)}
+        initialExamId={selectedExamId}
+        exams={examsQuery.data?.exams ?? []}
+      />
     </AppShell>
   );
 }

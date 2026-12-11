@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import bcrypt from 'bcryptjs';
+import Papa from 'papaparse';
 import { accommodationSchema, examCreateSchema } from '../../src/shared/schemas.ts';
 import { generateFrozenPaper } from '../../src/shared/shuffle.ts';
 import { getDb, newId, persistDb, recordAudit } from '../db/store.ts';
@@ -7,9 +9,10 @@ import {
   computeExamAnalytics,
   computeExamSimilarity,
   computeIntegrityAnalytics,
+  computePerformanceReportDataset,
   computeQuestionAnalytics,
 } from '../services/analytics.ts';
-import { buildExamResultsCsv } from '../services/exports.ts';
+import { buildExamResultsCsv, streamPerformanceGraphsPdf } from '../services/exports.ts';
 import type { Exam } from '../../src/shared/types.ts';
 
 const router = Router();
@@ -301,6 +304,277 @@ router.post('/:id/assign', requireAuth, requireRole('ADMIN', 'TEACHER'), (req: A
   res.json({ ok: true, batchIds, userIds });
 });
 
+// Exam Session Batch Roster: list all enrolled students, batches, live status & accommodations
+router.get('/:id/roster', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req, res) => {
+  const db = getDb();
+  const exam = db.exams.find((e) => e.id === req.params.id);
+  if (!exam) {
+    sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
+    return;
+  }
+
+  const assignedBatchIds = db.examAssignments
+    .filter((ea) => ea.examId === exam.id && ea.batchId)
+    .map((ea) => ea.batchId!);
+  const assignedUserIds = db.examAssignments
+    .filter((ea) => ea.examId === exam.id && ea.userId)
+    .map((ea) => ea.userId!);
+
+  const allBatches = db.batches.map((b) => ({
+    id: b.id,
+    name: b.name,
+    description: b.description || '',
+    memberCount: db.batchMembers.filter((bm) => bm.batchId === b.id).length,
+    assigned: assignedBatchIds.includes(b.id),
+  }));
+
+  const enrolledMap = new Map<string, { batchIds: Set<string>; direct: boolean }>();
+  for (const bId of assignedBatchIds) {
+    for (const bm of db.batchMembers.filter((m) => m.batchId === bId)) {
+      const entry = enrolledMap.get(bm.userId) ?? { batchIds: new Set<string>(), direct: false };
+      entry.batchIds.add(bId);
+      enrolledMap.set(bm.userId, entry);
+    }
+  }
+  for (const uId of assignedUserIds) {
+    const entry = enrolledMap.get(uId) ?? { batchIds: new Set<string>(), direct: false };
+    entry.direct = true;
+    enrolledMap.set(uId, entry);
+  }
+
+  const batchById = new Map(db.batches.map((b) => [b.id, b.name]));
+  const students = Array.from(enrolledMap.entries())
+    .map(([userId, meta]) => {
+      const user = db.users.find((u) => u.id === userId);
+      if (!user) return null;
+      const attempts = db.attempts
+        .filter((a) => a.examId === exam.id && a.userId === user.id)
+        .sort((a, b) => b.attemptNo - a.attemptNo);
+      const latest = attempts[0] ?? null;
+      const acc = db.accommodations.find((ac) => ac.examId === exam.id && ac.userId === user.id) ?? null;
+
+      const batchNames = Array.from(meta.batchIds)
+        .map((id) => batchById.get(id))
+        .filter((v): v is string => Boolean(v));
+
+      return {
+        userId: user.id,
+        name: user.name,
+        email: user.email,
+        isActive: user.isActive,
+        batchIds: Array.from(meta.batchIds),
+        batchNames,
+        directAssigned: meta.direct,
+        attemptId: latest?.id ?? null,
+        attemptStatus: latest?.status ?? 'NOT_STARTED',
+        score: latest?.score ?? null,
+        maxScore: latest?.maxScore ?? null,
+        riskScore: latest ? latest.riskScore : null,
+        violationCount: latest?.violationCount ?? 0,
+        accommodation: acc
+          ? {
+              extraTimePercent: acc.extraTimePercent,
+              waiveWebcam: acc.waiveWebcam,
+              waiveMicrophone: acc.waiveMicrophone,
+              waiveFullscreen: acc.waiveFullscreen,
+            }
+          : null,
+        createdAt: user.createdAt,
+      };
+    })
+    .filter((row): row is NonNullable<typeof row> => Boolean(row));
+
+  res.json({
+    exam: {
+      id: exam.id,
+      title: exam.title,
+      subject: exam.subject,
+      status: exam.status,
+      durationMinutes: exam.durationMinutes,
+    },
+    assignedBatchIds,
+    allBatches,
+    students,
+  });
+});
+
+// Bulk CSV Import directly into the current exam session & batch(es)
+// CSV columns supported: name,email,batch,extraTimePercent
+router.post('/:id/roster/import-csv', requireAuth, requireRole('ADMIN', 'TEACHER'), (req: AuthRequest, res) => {
+  const db = getDb();
+  const exam = db.exams.find((e) => e.id === req.params.id);
+  if (!exam) {
+    sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
+    return;
+  }
+
+  const rawCsv = typeof req.body?.csv === 'string' ? req.body.csv : typeof req.body?.csvText === 'string' ? req.body.csvText : '';
+  const csv = rawCsv.trim();
+  if (!csv) {
+    sendError(res, 400, 'EMPTY_CSV', 'CSV content is required.');
+    return;
+  }
+
+  const rawBatchName =
+    typeof req.body?.targetBatchName === 'string'
+      ? req.body.targetBatchName
+      : typeof req.body?.defaultBatchName === 'string'
+      ? req.body.defaultBatchName
+      : '';
+  const fallbackBatchName =
+    rawBatchName.trim().length >= 2 ? rawBatchName.trim() : `${exam.subject} Session Batch`;
+
+  const parsed = Papa.parse<Record<string, string>>(csv, { header: true, skipEmptyLines: true });
+  if (!parsed.data || parsed.data.length === 0) {
+    sendError(res, 400, 'INVALID_CSV', 'No student rows found in CSV.');
+    return;
+  }
+
+  let createdUsers = 0;
+  let existingUsersEnrolled = 0;
+  let accommodationsApplied = 0;
+  const batchesAssignedSet = new Set<string>();
+  const skipped: Array<{ row: number; reason: string }> = [];
+
+  const ensureBatchAssigned = (batchName: string) => {
+    let batch = db.batches.find((b) => b.name.toLowerCase() === batchName.toLowerCase());
+    if (!batch) {
+      batch = {
+        id: newId('batch'),
+        name: batchName,
+        description: `Imported for ${exam.title}`,
+        createdAt: new Date().toISOString(),
+      };
+      db.batches.push(batch);
+    }
+    if (!db.examAssignments.some((ea) => ea.examId === exam.id && ea.batchId === batch!.id)) {
+      db.examAssignments.push({ id: newId('ea'), examId: exam.id, batchId: batch.id, userId: null });
+    }
+    batchesAssignedSet.add(batch.name);
+    return batch;
+  };
+
+  parsed.data.forEach((row, idx) => {
+    const name = (row.name || row.Name || row.full_name || row['Full Name'] || '').trim();
+    const email = (row.email || row.Email || row.email_address || '').trim().toLowerCase();
+    const batchCell = (row.batch || row.Batch || row.cohort || row.Cohort || '').trim();
+    const extraTimeRaw = (row.extraTimePercent || row.extra_time || row.extraTime || '').trim();
+
+    if (!name || !email || !email.includes('@')) {
+      skipped.push({ row: idx + 2, reason: !email.includes('@') ? 'Invalid email' : 'Missing name' });
+      return;
+    }
+
+    let user = db.users.find((u) => u.email.toLowerCase() === email);
+    if (!user) {
+      user = {
+        id: newId('usr'),
+        name,
+        email,
+        passwordHash: bcrypt.hashSync('Welcome@1234', 10),
+        role: 'STUDENT',
+        mustChangePassword: true,
+        isActive: true,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+        createdAt: new Date().toISOString(),
+      };
+      db.users.push(user);
+      createdUsers++;
+    } else {
+      existingUsersEnrolled++;
+    }
+
+    const batch = ensureBatchAssigned(batchCell || fallbackBatchName);
+    if (!db.batchMembers.some((bm) => bm.batchId === batch.id && bm.userId === user!.id)) {
+      db.batchMembers.push({
+        id: newId('bm'),
+        batchId: batch.id,
+        userId: user.id,
+        joinedAt: new Date().toISOString(),
+      });
+    }
+
+    const extraPct = Number(extraTimeRaw);
+    if (extraTimeRaw && Number.isFinite(extraPct) && extraPct > 0 && extraPct <= 200) {
+      let acc = db.accommodations.find((a) => a.examId === exam.id && a.userId === user!.id);
+      if (acc) {
+        acc.extraTimePercent = Math.round(extraPct);
+      } else {
+        db.accommodations.push({
+          id: newId('acc'),
+          examId: exam.id,
+          userId: user.id,
+          extraTimePercent: Math.round(extraPct),
+          waiveWebcam: false,
+          waiveMicrophone: false,
+          waiveFullscreen: false,
+          notes: 'Imported via exam session CSV roster',
+        });
+      }
+      accommodationsApplied++;
+    }
+  });
+
+  persistDb();
+  recordAudit({
+    actorId: req.user!.id,
+    actorName: req.user!.name,
+    actorRole: req.user!.role,
+    action: 'EXAM_ROSTER_CSV_IMPORTED',
+    entity: 'Exam',
+    entityId: exam.id,
+    after: {
+      createdUsers,
+      existingUsersEnrolled,
+      batchesAssigned: Array.from(batchesAssignedSet),
+      accommodationsApplied,
+      skippedCount: skipped.length,
+    },
+    ip: req.clientIp,
+  });
+
+  res.status(201).json({
+    createdUsers,
+    existingUsersEnrolled,
+    batchesAssigned: Array.from(batchesAssignedSet),
+    accommodationsApplied,
+    skipped,
+  });
+});
+
+// Remove student from current exam session (detaches direct assignment & removes from exam's assigned batch if requested)
+router.delete('/:id/roster/students/:userId', requireAuth, requireRole('ADMIN', 'TEACHER'), (req: AuthRequest, res) => {
+  const db = getDb();
+  const exam = db.exams.find((e) => e.id === req.params.id);
+  if (!exam) {
+    sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
+    return;
+  }
+
+  const userId = req.params.userId;
+  const assignedBatchIds = db.examAssignments
+    .filter((ea) => ea.examId === exam.id && ea.batchId)
+    .map((ea) => ea.batchId!);
+
+  db.examAssignments = db.examAssignments.filter((ea) => !(ea.examId === exam.id && ea.userId === userId));
+  db.batchMembers = db.batchMembers.filter((bm) => !(assignedBatchIds.includes(bm.batchId) && bm.userId === userId));
+  persistDb();
+
+  recordAudit({
+    actorId: req.user!.id,
+    actorName: req.user!.name,
+    actorRole: req.user!.role,
+    action: 'EXAM_ROSTER_STUDENT_REMOVED',
+    entity: 'Exam',
+    entityId: exam.id,
+    after: { removedUserId: userId },
+    ip: req.clientIp,
+  });
+
+  res.json({ ok: true });
+});
+
 router.put('/:id/accommodations', requireAuth, requireRole('ADMIN', 'TEACHER'), (req: AuthRequest, res) => {
   const db = getDb();
   const exam = db.exams.find((e) => e.id === req.params.id);
@@ -370,8 +644,8 @@ router.post('/:id/release-results', requireAuth, requireRole('ADMIN', 'TEACHER')
   res.json({ ok: true, exam });
 });
 
-// Analytics & CSV Export
-router.get('/:id/analytics', requireAuth, requireRole('ADMIN', 'TEACHER'), (req, res) => {
+// Analytics & Exports
+router.get('/:id/analytics', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req, res) => {
   const analytics = computeExamAnalytics(req.params.id);
   if (!analytics) {
     sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
@@ -380,7 +654,7 @@ router.get('/:id/analytics', requireAuth, requireRole('ADMIN', 'TEACHER'), (req,
   res.json(analytics);
 });
 
-router.get('/:id/questions-analytics', requireAuth, requireRole('ADMIN', 'TEACHER'), (req, res) => {
+router.get('/:id/questions-analytics', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req, res) => {
   res.json({ questions: computeQuestionAnalytics(req.params.id) });
 });
 
@@ -390,6 +664,50 @@ router.get('/:id/integrity', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCT
 
 router.get('/:id/similarity', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req, res) => {
   res.json(computeExamSimilarity(req.params.id));
+});
+
+router.get('/:id/performance-dataset', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req, res) => {
+  const dataset = computePerformanceReportDataset(req.params.id);
+  if (!dataset) {
+    sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
+    return;
+  }
+  res.json(dataset);
+});
+
+router.post('/:id/performance-report.pdf', requireAuth, requireRole('ADMIN', 'TEACHER', 'PROCTOR'), (req: AuthRequest, res) => {
+  const dataset = computePerformanceReportDataset(req.params.id);
+  if (!dataset) {
+    sendError(res, 404, 'EXAM_NOT_FOUND', 'Exam not found.');
+    return;
+  }
+  const graphs = req.body?.graphs;
+  if (
+    !graphs ||
+    typeof graphs.histogram !== 'string' ||
+    typeof graphs.leaderboard !== 'string' ||
+    typeof graphs.radar !== 'string' ||
+    typeof graphs.scatter !== 'string'
+  ) {
+    sendError(res, 400, 'INVALID_GRAPH_IMAGES', 'Four PNG graph images (histogram, leaderboard, radar, scatter) are required.');
+    return;
+  }
+
+  recordAudit({
+    actorId: req.user!.id,
+    actorName: req.user!.name,
+    actorRole: req.user!.role,
+    action: 'PERFORMANCE_GRAPHS_PDF_EXPORTED',
+    entity: 'Exam',
+    entityId: dataset.exam.id,
+    after: { totalStudents: dataset.summary.totalStudents, examTitle: dataset.exam.title },
+    ip: req.clientIp,
+  });
+
+  const ok = streamPerformanceGraphsPdf(dataset, graphs, res);
+  if (!ok) {
+    sendError(res, 400, 'INVALID_PNG_BUFFER', 'One or more graph images were not valid PNG payloads.');
+  }
 });
 
 router.get('/:id/results.csv', requireAuth, requireRole('ADMIN', 'TEACHER'), (req, res) => {

@@ -291,7 +291,7 @@ export function QuestionBankPage() {
               <div key={q.id} className="p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-blue-700 dark:text-blue-400">{QUESTION_TYPE_LABELS[q.type]}</span>
+                    <span className="font-semibold text-[#0E7C5D] dark:text-[#47E2B5]">{QUESTION_TYPE_LABELS[q.type]}</span>
                     <span aria-hidden="true">·</span>
                     <span>{q.subject}</span>
                     <span aria-hidden="true">·</span>

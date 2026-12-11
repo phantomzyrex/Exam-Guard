@@ -371,3 +371,252 @@ export function computeAdminAnalytics() {
     roleBreakdown,
   };
 }
+
+export interface PerformanceReportDataset {
+  institutionName: string;
+  generatedAt: string;
+  exam: {
+    id: string;
+    title: string;
+    subject: string;
+    passPercent: number;
+    durationMinutes: number;
+  };
+  summary: {
+    totalStudents: number;
+    completedCount: number;
+    meanPercent: number;
+    medianPercent: number;
+    passRate: number;
+    highestPercent: number;
+    lowestPercent: number;
+    avgTimeMinutes: number;
+  };
+  histogram: Array<{ range: string; count: number }>;
+  studentLeaderboard: Array<{
+    studentName: string;
+    studentEmail: string;
+    score: number;
+    maxScore: number;
+    percent: number;
+    passed: boolean;
+    timeMinutes: number;
+    riskScore: number;
+    riskTier: 'LOW' | 'MEDIUM' | 'HIGH';
+    violationCount: number;
+    status: string;
+  }>;
+  topicMastery: Array<{
+    label: string;
+    avgPercent: number;
+    questionCount: number;
+  }>;
+  scatterPoints: Array<{
+    studentName: string;
+    initials: string;
+    timeMinutes: number;
+    percent: number;
+    riskScore: number;
+    riskTier: 'LOW' | 'MEDIUM' | 'HIGH';
+  }>;
+}
+
+export function computePerformanceReportDataset(examId: string): PerformanceReportDataset | null {
+  const db = getDb();
+  const isAll = examId === 'ALL';
+  const exam = isAll ? null : db.exams.find((e) => e.id === examId);
+  if (!isAll && !exam) return null;
+
+  const targetAttempts = db.attempts.filter((a) => (isAll ? true : a.examId === examId));
+  const completedAttempts = targetAttempts.filter(
+    (a) => a.status === 'SUBMITTED' || a.status === 'AUTO_SUBMITTED' || a.status === 'TERMINATED'
+  );
+  // Fall back to all attempts (including active ones) if none are finalized yet so live exams still render real data
+  const scoredPool = completedAttempts.length > 0 ? completedAttempts : targetAttempts;
+  const passThreshold = exam?.passPercent ?? 50;
+
+  const examById = new Map(db.exams.map((e) => [e.id, e]));
+  const userById = new Map(db.users.map((u) => [u.id, u]));
+  const qById = new Map(db.questions.map((q) => [q.id, q]));
+
+  // Aggregate per student (best/latest attempt for selected exam, or mean across exams if ALL)
+  const byStudent = new Map<
+    string,
+    {
+      studentName: string;
+      studentEmail: string;
+      scoreSum: number;
+      maxScoreSum: number;
+      timeSum: number;
+      riskMax: number;
+      violationsSum: number;
+      count: number;
+      latestStatus: string;
+      anyInvalidated: boolean;
+    }
+  >();
+
+  for (const att of scoredPool) {
+    const user = userById.get(att.userId);
+    const name = user?.name ?? 'Unknown Student';
+    const email = user?.email ?? '';
+    const endMs = att.submittedAt ? new Date(att.submittedAt).getTime() : Date.now();
+    const durationMin = Math.max(1, round2((endMs - new Date(att.startedAt).getTime() - att.pausedMs) / 60_000));
+    const maxScore = Math.max(1, att.maxScore || att.paperJson.maxScore || 1);
+    const earned = att.score ?? db.answers
+      .filter((a) => a.attemptId === att.id)
+      .reduce((s, a) => s + Math.max(0, a.awardedMarks ?? 0), 0);
+
+    const existing = byStudent.get(att.userId);
+    if (!existing) {
+      byStudent.set(att.userId, {
+        studentName: name,
+        studentEmail: email,
+        scoreSum: Math.max(0, earned),
+        maxScoreSum: maxScore,
+        timeSum: durationMin,
+        riskMax: att.riskScore,
+        violationsSum: att.violationCount,
+        count: 1,
+        latestStatus: att.status,
+        anyInvalidated: att.reviewStatus === 'INVALIDATED',
+      });
+    } else {
+      existing.scoreSum += Math.max(0, earned);
+      existing.maxScoreSum += maxScore;
+      existing.timeSum += durationMin;
+      existing.riskMax = Math.max(existing.riskMax, att.riskScore);
+      existing.violationsSum += att.violationCount;
+      existing.count += 1;
+      existing.latestStatus = att.status;
+      if (att.reviewStatus === 'INVALIDATED') existing.anyInvalidated = true;
+    }
+  }
+
+  const studentLeaderboard = Array.from(byStudent.values())
+    .map((s) => {
+      const pct = s.maxScoreSum > 0 ? round2((s.scoreSum / s.maxScoreSum) * 100) : 0;
+      return {
+        studentName: s.studentName,
+        studentEmail: s.studentEmail,
+        score: round2(s.scoreSum),
+        maxScore: round2(s.maxScoreSum),
+        percent: pct,
+        passed: pct >= passThreshold && !s.anyInvalidated,
+        timeMinutes: round2(s.timeSum / s.count),
+        riskScore: s.riskMax,
+        riskTier: getRiskTier(s.riskMax),
+        violationCount: s.violationsSum,
+        status: s.latestStatus,
+      };
+    })
+    .sort((a, b) => b.percent - a.percent || a.timeMinutes - b.timeMinutes);
+
+  const sortedPcts = studentLeaderboard.map((s) => s.percent).sort((a, b) => a - b);
+  const meanPercent = sortedPcts.length
+    ? round2(sortedPcts.reduce((acc, v) => acc + v, 0) / sortedPcts.length)
+    : 0;
+  const passCount = studentLeaderboard.filter((s) => s.passed).length;
+  const avgTimeMinutes = studentLeaderboard.length
+    ? round2(studentLeaderboard.reduce((acc, s) => acc + s.timeMinutes, 0) / studentLeaderboard.length)
+    : 0;
+
+  // 10-bucket histogram
+  const histogram = Array.from({ length: 10 }, (_, idx) => ({
+    range: `${idx * 10}-${idx === 9 ? 100 : (idx + 1) * 10 - 1}%`,
+    count: 0,
+  }));
+  for (const pct of sortedPcts) {
+    const idx = Math.min(9, Math.max(0, Math.floor(pct / 10)));
+    histogram[idx].count++;
+  }
+
+  // Topic & section mastery for Radar Chart (3 to 6 distinct competency axes)
+  const masteryMap = new Map<string, { earned: number; possible: number; questions: number }>();
+  for (const att of scoredPool) {
+    for (const fq of att.paperJson.questions) {
+      const ans = db.answers.find((a) => a.attemptId === att.id && a.questionId === fq.questionId);
+      const q = qById.get(fq.questionId);
+      const labels = q?.tags?.length ? [q.tags[0]] : [fq.sectionTitle || fq.subject];
+      for (const rawLabel of labels) {
+        const label = rawLabel
+          .replace(/[-_]/g, ' ')
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+        const cur = masteryMap.get(label) ?? { earned: 0, possible: 0, questions: 0 };
+        cur.earned += Math.max(0, ans?.awardedMarks ?? 0);
+        cur.possible += fq.marks;
+        cur.questions += 1;
+        masteryMap.set(label, cur);
+      }
+    }
+  }
+
+  let topicMastery = Array.from(masteryMap.entries())
+    .map(([label, st]) => ({
+      label,
+      avgPercent: st.possible > 0 ? round2((st.earned / st.possible) * 100) : 0,
+      questionCount: st.questions,
+    }))
+    .sort((a, b) => b.questionCount - a.questionCount)
+    .slice(0, 6);
+
+  // If fewer than 3 distinct topics, fall back to section averages so Radar polygon always has >=3 vertices
+  if (topicMastery.length < 3 && exam) {
+    const secFallback = computeExamAnalytics(exam.id)?.sectionPerformance ?? [];
+    for (const sec of secFallback) {
+      if (!topicMastery.some((t) => t.label.toLowerCase() === sec.title.toLowerCase())) {
+        topicMastery.push({ label: sec.title, avgPercent: sec.avgPercent, questionCount: 1 });
+      }
+    }
+  }
+
+  const scatterPoints = studentLeaderboard.map((s) => {
+    const parts = s.studentName.trim().split(/\s+/);
+    const initials =
+      parts.length >= 2
+        ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+        : s.studentName.slice(0, 2).toUpperCase();
+    return {
+      studentName: s.studentName,
+      initials,
+      timeMinutes: s.timeMinutes,
+      percent: s.percent,
+      riskScore: s.riskScore,
+      riskTier: s.riskTier,
+    };
+  });
+
+  const avgDuration = isAll
+    ? Math.round(
+        Array.from(examById.values()).reduce((sum, e) => sum + e.durationMinutes, 0) /
+          Math.max(1, examById.size)
+      )
+    : exam!.durationMinutes;
+
+  return {
+    institutionName: db.settings.institutionName,
+    generatedAt: new Date().toISOString(),
+    exam: {
+      id: isAll ? 'ALL' : exam!.id,
+      title: isAll ? 'All Examinations — Cohort Performance Summary' : exam!.title,
+      subject: isAll ? 'All Subjects' : exam!.subject,
+      passPercent: passThreshold,
+      durationMinutes: avgDuration,
+    },
+    summary: {
+      totalStudents: studentLeaderboard.length,
+      completedCount: completedAttempts.length,
+      meanPercent,
+      medianPercent: round2(median(sortedPcts)),
+      passRate: studentLeaderboard.length > 0 ? round2((passCount / studentLeaderboard.length) * 100) : 0,
+      highestPercent: sortedPcts.length ? round2(sortedPcts[sortedPcts.length - 1]) : 0,
+      lowestPercent: sortedPcts.length ? round2(sortedPcts[0]) : 0,
+      avgTimeMinutes,
+    },
+    histogram,
+    studentLeaderboard,
+    topicMastery,
+    scatterPoints,
+  };
+}
+

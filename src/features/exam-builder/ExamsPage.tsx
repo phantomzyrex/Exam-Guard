@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, Copy, Eye, Globe, EyeOff, ShieldCheck, Trash2, CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Plus, Copy, Eye, Globe, EyeOff, ShieldCheck, Trash2, CheckCircle2, ArrowRight, ArrowLeft, Users } from 'lucide-react';
 import { apiFetch } from '../../lib/api';
 import { useUiStore } from '../../store/uiStore';
 import { AppShell } from '../../components/layout/AppShell';
@@ -15,6 +15,8 @@ import {
   Surface,
   Textarea,
 } from '../../components/ui/Primitives';
+import { StaggerContainer, StaggerItem } from '../../components/ui/MotionPrimitives';
+import { ExamBatchModal } from '../../components/modals/ExamBatchModal';
 import { formatDateTime } from '../../lib/cn';
 import { PROCTOR_PRESETS, QUESTION_TYPE_LABELS } from '../../shared/constants';
 import type { Exam, FrozenPaper, ProctorConfig, PublicUser, Question, ResultPolicy, StrictnessPreset } from '../../shared/types';
@@ -44,6 +46,7 @@ export function ExamsPage() {
   const [step, setStep] = useState(1);
   const [previewData, setPreviewData] = useState<{ exam: Exam; paper: FrozenPaper } | null>(null);
   const [accExam, setAccExam] = useState<ExamRow | null>(null);
+  const [batchExam, setBatchExam] = useState<ExamRow | null>(null);
 
   // Accommodation form state
   const [accUserId, setAccUserId] = useState('');
@@ -246,82 +249,90 @@ export function ExamsPage() {
             action={<Button onClick={resetWizard}>Create First Exam</Button>}
           />
         ) : (
-          exams.map((ex) => (
-            <Surface key={ex.id} className="p-5 sm:p-6">
-              <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-                <div className="space-y-1.5 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span
-                      className={`font-semibold ${
-                        ex.status === 'PUBLISHED'
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : ex.status === 'CLOSED'
-                          ? 'text-slate-600 dark:text-slate-300'
-                          : 'text-amber-700 dark:text-amber-400'
-                      }`}
-                    >
-                      {ex.status}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{ex.subject}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">{ex.durationMinutes} min</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Proctoring: {ex.proctorConfig.preset}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">
-                      {ex.activeAttemptCount} live / {ex.completedAttemptCount} submitted
-                    </span>
-                  </div>
-                  <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">{ex.title}</h2>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    Window: {formatDateTime(ex.startsAt)} — {formatDateTime(ex.endsAt)} · Pass {ex.passPercent}% · Policy: {ex.resultPolicy.replace('_', ' ')}
-                  </div>
-                </div>
+          <StaggerContainer className="space-y-4">
+            {exams.map((ex) => (
+              <StaggerItem key={ex.id}>
+                <Surface className="p-5 sm:p-6 transition-shadow hover:shadow-md">
+                  <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span
+                          className={`font-semibold ${
+                            ex.status === 'PUBLISHED'
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : ex.status === 'CLOSED'
+                              ? 'text-slate-600 dark:text-slate-300'
+                              : 'text-amber-700 dark:text-amber-400'
+                          }`}
+                        >
+                          {ex.status}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{ex.subject}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{ex.durationMinutes} min</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Proctoring: {ex.proctorConfig.preset}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">
+                          {ex.activeAttemptCount} live / {ex.completedAttemptCount} submitted
+                        </span>
+                      </div>
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">{ex.title}</h2>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        Window: {formatDateTime(ex.startsAt)} — {formatDateTime(ex.endsAt)} · Pass {ex.passPercent}% · Policy: {ex.resultPolicy.replace('_', ' ')}
+                      </div>
+                    </div>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <Button variant="outline" size="sm" onClick={() => handlePreview(ex.id)}>
-                    <Eye className="w-3.5 h-3.5" />
-                    Student Preview
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setAccExam(ex);
-                      setAccUserId(studentsQuery.data?.users[0]?.id || '');
-                    }}
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Accommodations
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={() => handleClone(ex.id)}>
-                    <Copy className="w-3.5 h-3.5" />
-                    Clone
-                  </Button>
-                  {ex.status !== 'CLOSED' && (
-                    <Button
-                      size="sm"
-                      variant={ex.status === 'PUBLISHED' ? 'outline' : 'primary'}
-                      onClick={() => handleTogglePublish(ex)}
-                    >
-                      {ex.status === 'PUBLISHED' ? (
-                        <>
-                          <EyeOff className="w-3.5 h-3.5" />
-                          Unpublish
-                        </>
-                      ) : (
-                        <>
-                          <Globe className="w-3.5 h-3.5" />
-                          Publish
-                        </>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <Button variant="secondary" size="sm" onClick={() => setBatchExam(ex)}>
+                        <Users className="w-3.5 h-3.5" />
+                        Batch Roster
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => handlePreview(ex.id)}>
+                        <Eye className="w-3.5 h-3.5" />
+                        Student Preview
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          setAccExam(ex);
+                          setAccUserId(studentsQuery.data?.users[0]?.id || '');
+                        }}
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        Accommodations
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => handleClone(ex.id)}>
+                        <Copy className="w-3.5 h-3.5" />
+                        Clone
+                      </Button>
+                      {ex.status !== 'CLOSED' && (
+                        <Button
+                          size="sm"
+                          variant={ex.status === 'PUBLISHED' ? 'outline' : 'primary'}
+                          onClick={() => handleTogglePublish(ex)}
+                        >
+                          {ex.status === 'PUBLISHED' ? (
+                            <>
+                              <EyeOff className="w-3.5 h-3.5" />
+                              Unpublish
+                            </>
+                          ) : (
+                            <>
+                              <Globe className="w-3.5 h-3.5" />
+                              Publish
+                            </>
+                          )}
+                        </Button>
                       )}
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </Surface>
-          ))
+                    </div>
+                  </div>
+                </Surface>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         )}
       </div>
 
@@ -345,7 +356,7 @@ export function ExamsPage() {
                 onClick={() => setStep(idx + 1)}
                 className={`py-2 px-2 rounded-lg font-medium text-center transition-colors cursor-pointer ${
                   step === idx + 1
-                    ? 'bg-blue-700 text-white'
+                    ? 'bg-[#191F26] text-[#47E2B5] dark:bg-[#47E2B5] dark:text-[#141A1F]'
                     : step > idx + 1
                     ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
                     : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
@@ -630,7 +641,7 @@ export function ExamsPage() {
                     onClick={() => applyPreset(preset)}
                     className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                       proctorConfig.preset === preset
-                        ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40'
+                        ? 'border-[#0E7C5D] bg-[#E8FAF3] dark:bg-[#47E2B5]/15 dark:border-[#47E2B5]'
                         : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
@@ -844,6 +855,13 @@ export function ExamsPage() {
           </div>
         </form>
       </Modal>
+      {/* Exam Session Batch & Bulk CSV Import Modal */}
+      <ExamBatchModal
+        examId={batchExam?.id ?? null}
+        examTitle={batchExam?.title}
+        open={Boolean(batchExam)}
+        onClose={() => setBatchExam(null)}
+      />
     </AppShell>
   );
 }

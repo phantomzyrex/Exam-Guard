@@ -351,7 +351,7 @@ export function AdminPage({ batchesOnly = false }: { batchesOnly?: boolean }) {
                   className={cn(
                     'inline-flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer',
                     active
-                      ? 'border-blue-600 text-blue-700 dark:border-blue-400 dark:text-blue-300'
+                      ? 'border-[#0E7C5D] text-[#0E7C5D] dark:border-[#47E2B5] dark:text-[#47E2B5]'
                       : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   )}
                 >
@@ -747,7 +747,7 @@ export function AdminPage({ batchesOnly = false }: { batchesOnly?: boolean }) {
                       onChange={(e) =>
                         setSettingsDraft({ ...currentSettings, allowStudentSelfRegistration: e.target.checked })
                       }
-                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-slate-300 text-[#0E7C5D] focus:ring-[#47E2B5]"
                     />
                     <span>Allow student self-registration on the sign-in screen</span>
                   </label>
@@ -759,7 +759,7 @@ export function AdminPage({ batchesOnly = false }: { batchesOnly?: boolean }) {
                       onChange={(e) =>
                         setSettingsDraft({ ...currentSettings, requireAdminApprovalForRegistration: e.target.checked })
                       }
-                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-slate-300 text-[#0E7C5D] focus:ring-[#47E2B5]"
                     />
                     <span>Require administrator activation before newly registered students can sign in</span>
                   </label>
@@ -828,7 +828,7 @@ export function AdminPage({ batchesOnly = false }: { batchesOnly?: boolean }) {
               type="checkbox"
               checked={newMustChange}
               onChange={(e) => setNewMustChange(e.target.checked)}
-              className="rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+              className="rounded border-slate-300 text-[#0E7C5D] focus:ring-[#47E2B5]"
             />
             <span>Force password change on first login</span>
           </label>

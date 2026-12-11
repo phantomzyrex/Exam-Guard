@@ -155,6 +155,102 @@
       "failedLoginAttempts": 0,
       "lockedUntil": null,
       "createdAt": "2026-10-16T10:55:15.819Z"
+    },
+    {
+      "id": "usr-a92c24f01d99",
+      "name": "Prof. Maya Test",
+      "email": "maya.teacher.1796917731796@examguard.edu",
+      "passwordHash": "$2b$10$WN6pi9bcDKyl5xDDUGjdJ.xX.IRXWsodJFQamkkqB2Qdr6/w7hM76",
+      "role": "TEACHER",
+      "mustChangePassword": false,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:48:51.922Z"
+    },
+    {
+      "id": "usr-d89ba3a4c124",
+      "name": "Liam Student Test",
+      "email": "liam.student.1796917731796@examguard.edu",
+      "passwordHash": "$2b$10$9yILXjdcBklMcm1dTHyFpO.U16KEK5q8gPmY1ZAP0GM1KbIVHDpu.",
+      "role": "STUDENT",
+      "mustChangePassword": false,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:48:52.047Z"
+    },
+    {
+      "id": "usr-91f2b0b96fa7",
+      "name": "Prof. Maya Test",
+      "email": "maya.teacher.1796917992692@examguard.edu",
+      "passwordHash": "$2b$10$DZlnBGFyisKi59S6UXdYy.qs/r2bhxXKPPmGSaxeRNVAo1NeiuMl.",
+      "role": "TEACHER",
+      "mustChangePassword": false,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:53:12.809Z"
+    },
+    {
+      "id": "usr-415cc248f019",
+      "name": "Liam Student Test",
+      "email": "liam.student.1796917992692@examguard.edu",
+      "passwordHash": "$2b$10$I4mDJW3LcyoQJuwTx78SGO8LZvQWCiW2G4wSwKXrOzey/DUx/FuSK",
+      "role": "STUDENT",
+      "mustChangePassword": false,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:53:12.935Z"
+    },
+    {
+      "id": "usr-08fc1849929b",
+      "name": "Elena Rostova",
+      "email": "elena.rostova@examguard.edu",
+      "passwordHash": "$2b$10$Ma9qSkl/PRVFZgdjIu4IVuMVsH1FoCkZYbvXMxCCt5uav6iqepvLq",
+      "role": "STUDENT",
+      "mustChangePassword": true,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:59:54.171Z"
+    },
+    {
+      "id": "usr-dba07dbc9aaa",
+      "name": "Marcus Vance",
+      "email": "marcus.vance@examguard.edu",
+      "passwordHash": "$2b$10$1ulZCD1UyUV8wVteiAOtR.2ln2WuScLHCNK5o69yFPG5b9uHfbaVO",
+      "role": "STUDENT",
+      "mustChangePassword": true,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:59:54.466Z"
+    },
+    {
+      "id": "usr-81dec7a00140",
+      "name": "Sora Takahashi",
+      "email": "sora.takahashi@examguard.edu",
+      "passwordHash": "$2b$10$2h683EG2Ye5JFrzzkLrWU.AojjKfIj4x1NrYJwtovt6WcXrNRT6Ee",
+      "role": "STUDENT",
+      "mustChangePassword": true,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:59:54.717Z"
+    },
+    {
+      "id": "usr-585646d7080b",
+      "name": "Devon Brooks",
+      "email": "devon.brooks@examguard.edu",
+      "passwordHash": "$2b$10$7KfYxHA4jdSgEm/LgTolyOSeRr0BHtlffGsjrNT3nv9xVhgSWsdOW",
+      "role": "STUDENT",
+      "mustChangePassword": true,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T15:59:54.964Z"
     }
   ],
   "batches": [
@@ -169,6 +265,18 @@
       "name": "CSE-B 2026",
       "description": "B.S. Computer Science — Section B (Core Systems & Algorithms)",
       "createdAt": "2026-09-23T10:55:15.819Z"
+    },
+    {
+      "id": "batch-d0086ad05a91",
+      "name": "CS-301 Evening Batch",
+      "description": "Imported for CS301: Data Structures & Algorithms Midterm",
+      "createdAt": "2026-12-10T15:59:54.172Z"
+    },
+    {
+      "id": "batch-1b3e1090ee27",
+      "name": "CS-301 Honors Section",
+      "description": "Imported for CS301: Data Structures & Algorithms Midterm",
+      "createdAt": "2026-12-10T15:59:54.717Z"
     }
   ],
   "batchMembers": [
@@ -231,6 +339,42 @@
       "batchId": "batch-cse-b",
       "userId": "usr-student-10",
       "joinedAt": "2026-09-27T10:55:15.819Z"
+    },
+    {
+      "id": "bm-c27fcc345927",
+      "batchId": "batch-cse-a",
+      "userId": "usr-d89ba3a4c124",
+      "joinedAt": "2026-12-10T15:48:52.047Z"
+    },
+    {
+      "id": "bm-c6fbd9b9779e",
+      "batchId": "batch-cse-a",
+      "userId": "usr-415cc248f019",
+      "joinedAt": "2026-12-10T15:53:12.936Z"
+    },
+    {
+      "id": "bm-35e22453b6fc",
+      "batchId": "batch-d0086ad05a91",
+      "userId": "usr-08fc1849929b",
+      "joinedAt": "2026-12-10T15:59:54.172Z"
+    },
+    {
+      "id": "bm-a3726c295ffc",
+      "batchId": "batch-d0086ad05a91",
+      "userId": "usr-dba07dbc9aaa",
+      "joinedAt": "2026-12-10T15:59:54.466Z"
+    },
+    {
+      "id": "bm-58a35becc757",
+      "batchId": "batch-1b3e1090ee27",
+      "userId": "usr-81dec7a00140",
+      "joinedAt": "2026-12-10T15:59:54.717Z"
+    },
+    {
+      "id": "bm-784bc059cdf3",
+      "batchId": "batch-1b3e1090ee27",
+      "userId": "usr-585646d7080b",
+      "joinedAt": "2026-12-10T15:59:54.964Z"
     }
   ],
   "questions": [
@@ -1922,6 +2066,18 @@
       "examId": "exam-dist-upcoming",
       "batchId": "batch-cse-a",
       "userId": null
+    },
+    {
+      "id": "ea-63f02169db95",
+      "examId": "exam-dsa-live",
+      "batchId": "batch-d0086ad05a91",
+      "userId": null
+    },
+    {
+      "id": "ea-e5ee5a9d93bf",
+      "examId": "exam-dsa-live",
+      "batchId": "batch-1b3e1090ee27",
+      "userId": null
     }
   ],
   "accommodations": [
@@ -1935,6 +2091,26 @@
       "waiveFullscreen": false,
       "allowBreaks": true,
       "notes": "Approved disability office accommodation: +25% time and camera/mic sensory exemption."
+    },
+    {
+      "id": "acc-ce73ab534530",
+      "examId": "exam-dsa-live",
+      "userId": "usr-dba07dbc9aaa",
+      "extraTimePercent": 25,
+      "waiveWebcam": false,
+      "waiveMicrophone": false,
+      "waiveFullscreen": false,
+      "notes": "Imported via exam session CSV roster"
+    },
+    {
+      "id": "acc-e090ad862c4e",
+      "examId": "exam-dsa-live",
+      "userId": "usr-585646d7080b",
+      "extraTimePercent": 15,
+      "waiveWebcam": false,
+      "waiveMicrophone": false,
+      "waiveFullscreen": false,
+      "notes": "Imported via exam session CSV roster"
     }
   ],
   "attempts": [
@@ -1944,10 +2120,10 @@
       "userId": "usr-student-3",
       "attemptNo": 1,
       "seed": "seed-live-usr-student-3-1",
-      "status": "ACTIVE",
+      "status": "AUTO_SUBMITTED",
       "startedAt": "2026-12-06T10:37:15.819Z",
       "deadlineAt": "2026-12-06T11:37:15.819Z",
-      "submittedAt": null,
+      "submittedAt": "2026-12-10T14:39:00.003Z",
       "pausedAt": null,
       "pausedMs": 0,
       "extraMs": 0,
@@ -2236,12 +2412,12 @@
         ],
         "maxScore": 40
       },
-      "score": null,
+      "score": -3,
       "maxScore": 40,
       "riskScore": 3,
       "violationCount": 0,
-      "reviewStatus": "NONE",
-      "reviewComment": null,
+      "reviewStatus": "SUSPICIOUS",
+      "reviewComment": "Auto-submitted due to timer expiration or maximum violation threshold.",
       "reviewedBy": null,
       "reviewedAt": null,
       "consentAt": "2026-12-06T10:37:15.819Z",
@@ -2253,7 +2429,7 @@
         "fullscreen": true,
         "networkMbps": 42
       },
-      "receiptId": null,
+      "receiptId": "EG-117899D1",
       "ip": "10.24.0.10",
       "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Chrome/126.0",
       "activeSessionToken": "sess-live-1",
@@ -2266,10 +2442,10 @@
       "userId": "usr-student-4",
       "attemptNo": 1,
       "seed": "seed-live-usr-student-4-1",
-      "status": "ACTIVE",
+      "status": "AUTO_SUBMITTED",
       "startedAt": "2026-12-06T10:29:15.819Z",
       "deadlineAt": "2026-12-06T11:29:15.819Z",
-      "submittedAt": null,
+      "submittedAt": "2026-12-10T14:39:00.013Z",
       "pausedAt": null,
       "pausedMs": 0,
       "extraMs": 0,
@@ -2559,12 +2735,12 @@
         ],
         "maxScore": 40
       },
-      "score": null,
+      "score": -3.5,
       "maxScore": 40,
       "riskScore": 36,
       "violationCount": 3,
-      "reviewStatus": "NONE",
-      "reviewComment": null,
+      "reviewStatus": "SUSPICIOUS",
+      "reviewComment": "Auto-submitted due to timer expiration or maximum violation threshold.",
       "reviewedBy": null,
       "reviewedAt": null,
       "consentAt": "2026-12-06T10:29:15.819Z",
@@ -2576,7 +2752,7 @@
         "fullscreen": true,
         "networkMbps": 42
       },
-      "receiptId": null,
+      "receiptId": "EG-820C5E46",
       "ip": "10.24.0.11",
       "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Chrome/126.0",
       "activeSessionToken": "sess-live-2",
@@ -2589,10 +2765,10 @@
       "userId": "usr-student-5",
       "attemptNo": 1,
       "seed": "seed-live-usr-student-5-1",
-      "status": "ACTIVE",
+      "status": "AUTO_SUBMITTED",
       "startedAt": "2026-12-06T10:21:15.819Z",
       "deadlineAt": "2026-12-06T11:21:15.819Z",
-      "submittedAt": null,
+      "submittedAt": "2026-12-10T14:39:00.019Z",
       "pausedAt": null,
       "pausedMs": 0,
       "extraMs": 0,
@@ -2881,12 +3057,12 @@
         ],
         "maxScore": 42
       },
-      "score": null,
+      "score": -3.5,
       "maxScore": 42,
       "riskScore": 61,
       "violationCount": 4,
-      "reviewStatus": "NONE",
-      "reviewComment": null,
+      "reviewStatus": "SUSPICIOUS",
+      "reviewComment": "Auto-submitted due to timer expiration or maximum violation threshold.",
       "reviewedBy": null,
       "reviewedAt": null,
       "consentAt": "2026-12-06T10:21:15.819Z",
@@ -2898,7 +3074,7 @@
         "fullscreen": true,
         "networkMbps": 42
       },
-      "receiptId": null,
+      "receiptId": "EG-751250DA",
       "ip": "10.24.0.12",
       "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Chrome/126.0",
       "activeSessionToken": "sess-live-3",
@@ -5623,10 +5799,10 @@
       "userId": "usr-student-2",
       "attemptNo": 1,
       "seed": "exam-dsa-live:usr-student-2:att-1:0ab99ed0",
-      "status": "ACTIVE",
+      "status": "AUTO_SUBMITTED",
       "startedAt": "2026-12-06T10:58:11.043Z",
       "deadlineAt": "2026-12-06T12:13:11.043Z",
-      "submittedAt": null,
+      "submittedAt": "2026-12-10T14:39:00.026Z",
       "pausedAt": null,
       "pausedMs": 0,
       "extraMs": 0,
@@ -5915,12 +6091,12 @@
         ],
         "maxScore": 42
       },
-      "score": null,
+      "score": 4,
       "maxScore": 42,
       "riskScore": 63,
       "violationCount": 4,
-      "reviewStatus": "NONE",
-      "reviewComment": null,
+      "reviewStatus": "SUSPICIOUS",
+      "reviewComment": "Auto-submitted due to timer expiration or maximum violation threshold.",
       "reviewedBy": null,
       "reviewedAt": null,
       "consentAt": "2026-12-06T10:58:11.043Z",
@@ -5932,12 +6108,335 @@
         "faceOk": "waived",
         "micOk": "waived"
       },
-      "receiptId": null,
+      "receiptId": "EG-21A1FDE1",
       "ip": "127.0.0.1",
       "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
       "activeSessionToken": "70e92784abe8c6bda583fcfbda37e221",
       "currentQuestionNo": 1,
       "lastHeartbeatAt": "2026-12-06T10:58:11.900Z"
+    },
+    {
+      "id": "att-4d0cb6741c61",
+      "examId": "exam-dsa-live",
+      "userId": "usr-student-2",
+      "attemptNo": 2,
+      "seed": "exam-dsa-live:usr-student-2:att-2:186533d8",
+      "status": "AUTO_SUBMITTED",
+      "startedAt": "2026-12-10T16:09:32.825Z",
+      "deadlineAt": "2026-12-10T17:24:32.825Z",
+      "submittedAt": "2026-12-11T06:01:00.004Z",
+      "pausedAt": null,
+      "pausedMs": 0,
+      "extraMs": 0,
+      "paperJson": {
+        "seed": "exam-dsa-live:usr-student-2:att-2:186533d8",
+        "generatedAt": "2026-12-10T16:09:32.828Z",
+        "sections": [
+          {
+            "sectionId": "sec-dsa-a",
+            "title": "Section A: Objective Foundations",
+            "order": 0,
+            "timeLimitMinutes": null,
+            "allowBack": true,
+            "questionIds": [
+              "q-04",
+              "q-02",
+              "q-15",
+              "q-22",
+              "q-06",
+              "q-01"
+            ]
+          },
+          {
+            "sectionId": "sec-dsa-b",
+            "title": "Section B: Quantitative & Analytical Design",
+            "order": 1,
+            "timeLimitMinutes": null,
+            "allowBack": true,
+            "questionIds": [
+              "q-40",
+              "q-28",
+              "q-34"
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "questionId": "q-04",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 1,
+            "type": "SINGLE_MCQ",
+            "text": "In Dijkstra’s algorithm implemented with a binary min-heap on a graph with $V$ vertices and $E$ edges, what is the asymptotic time complexity?",
+            "imageKey": null,
+            "options": [
+              {
+                "id": "b",
+                "text": "O((V + E) log V)"
+              },
+              {
+                "id": "a",
+                "text": "O(V^2)"
+              },
+              {
+                "id": "d",
+                "text": "O(E log E + V^2)"
+              },
+              {
+                "id": "c",
+                "text": "O(V E)"
+              }
+            ],
+            "marks": 4,
+            "negativeMarks": 1,
+            "difficulty": "MEDIUM",
+            "subject": "Algorithms",
+            "tags": [
+              "graphs",
+              "shortest-path",
+              "heaps"
+            ]
+          },
+          {
+            "questionId": "q-02",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 2,
+            "type": "SINGLE_MCQ",
+            "text": "Which graph traversal algorithm naturally finds the shortest path in an unweighted directed graph?",
+            "imageKey": null,
+            "options": [
+              {
+                "id": "c",
+                "text": "Topological Sort"
+              },
+              {
+                "id": "b",
+                "text": "Breadth-First Search (BFS)"
+              },
+              {
+                "id": "d",
+                "text": "Kruskal’s Algorithm"
+              },
+              {
+                "id": "a",
+                "text": "Depth-First Search (DFS)"
+              }
+            ],
+            "marks": 4,
+            "negativeMarks": 1,
+            "difficulty": "EASY",
+            "subject": "Algorithms",
+            "tags": [
+              "graphs",
+              "bfs"
+            ]
+          },
+          {
+            "questionId": "q-15",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 3,
+            "type": "MULTI_MCQ",
+            "text": "Select ALL sorting algorithms that are **stable** in their standard textbook implementations.",
+            "imageKey": null,
+            "options": [
+              {
+                "id": "a",
+                "text": "Merge Sort"
+              },
+              {
+                "id": "d",
+                "text": "In-place Quicksort (Lomuto partition)"
+              },
+              {
+                "id": "b",
+                "text": "Insertion Sort"
+              },
+              {
+                "id": "c",
+                "text": "Heapsort"
+              }
+            ],
+            "marks": 4,
+            "negativeMarks": 1,
+            "difficulty": "MEDIUM",
+            "subject": "Algorithms",
+            "tags": [
+              "sorting",
+              "stability"
+            ]
+          },
+          {
+            "questionId": "q-22",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 4,
+            "type": "TRUE_FALSE",
+            "text": "True or False: Dijkstra’s shortest-path algorithm always produces correct shortest paths on graphs containing negative edge weights as long as there are no negative cycles.",
+            "imageKey": null,
+            "options": [],
+            "marks": 2,
+            "negativeMarks": 0.5,
+            "difficulty": "EASY",
+            "subject": "Algorithms",
+            "tags": [
+              "graphs",
+              "shortest-path"
+            ]
+          },
+          {
+            "questionId": "q-06",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 5,
+            "type": "SINGLE_MCQ",
+            "text": "What is the recurrence relation describing standard Merge Sort on an array of size $n$?",
+            "imageKey": null,
+            "options": [
+              {
+                "id": "b",
+                "text": "T(n) = 2T(n / 2) + O(n)"
+              },
+              {
+                "id": "d",
+                "text": "T(n) = T(n / 2) + O(log n)"
+              },
+              {
+                "id": "c",
+                "text": "T(n) = 2T(n / 2) + O(1)"
+              },
+              {
+                "id": "a",
+                "text": "T(n) = T(n - 1) + O(n)"
+              }
+            ],
+            "marks": 4,
+            "negativeMarks": 1,
+            "difficulty": "MEDIUM",
+            "subject": "Algorithms",
+            "tags": [
+              "sorting",
+              "divide-and-conquer"
+            ]
+          },
+          {
+            "questionId": "q-01",
+            "sectionId": "sec-dsa-a",
+            "sectionTitle": "Section A: Objective Foundations",
+            "questionNo": 6,
+            "type": "SINGLE_MCQ",
+            "text": "What is the worst-case time complexity of searching for an element in a balanced AVL tree with $n$ nodes?",
+            "imageKey": null,
+            "options": [
+              {
+                "id": "b",
+                "text": "O(log n)"
+              },
+              {
+                "id": "c",
+                "text": "O(n)"
+              },
+              {
+                "id": "d",
+                "text": "O(n log n)"
+              },
+              {
+                "id": "a",
+                "text": "O(1)"
+              }
+            ],
+            "marks": 4,
+            "negativeMarks": 1,
+            "difficulty": "EASY",
+            "subject": "Data Structures",
+            "tags": [
+              "trees",
+              "complexity",
+              "avl"
+            ]
+          },
+          {
+            "questionId": "q-40",
+            "sectionId": "sec-dsa-b",
+            "sectionTitle": "Section B: Quantitative & Analytical Design",
+            "questionNo": 7,
+            "type": "ESSAY",
+            "text": "Design an algorithm to detect whether a directed graph contains a cycle and explain how your approach can be extended to find all Strongly Connected Components (SCCs). Analyze both time and space complexity.",
+            "imageKey": null,
+            "options": [],
+            "marks": 10,
+            "negativeMarks": 0,
+            "difficulty": "HARD",
+            "subject": "Algorithms",
+            "tags": [
+              "graphs",
+              "dfs",
+              "scc"
+            ]
+          },
+          {
+            "questionId": "q-28",
+            "sectionId": "sec-dsa-b",
+            "sectionTitle": "Section B: Quantitative & Analytical Design",
+            "questionNo": 8,
+            "type": "NUMERIC",
+            "text": "What is the maximum number of nodes in a complete binary tree of height $h = 5$ (where a single root node has height $0$)?",
+            "imageKey": null,
+            "options": [],
+            "marks": 4,
+            "negativeMarks": 0,
+            "difficulty": "EASY",
+            "subject": "Data Structures",
+            "tags": [
+              "trees",
+              "binary-tree"
+            ]
+          },
+          {
+            "questionId": "q-34",
+            "sectionId": "sec-dsa-b",
+            "sectionTitle": "Section B: Quantitative & Analytical Design",
+            "questionNo": 9,
+            "type": "SHORT_TEXT",
+            "text": "Name the classical graph algorithm that computes shortest paths from a single source even when the graph contains negative-weight edges (and detects negative cycles).",
+            "imageKey": null,
+            "options": [],
+            "marks": 4,
+            "negativeMarks": 0,
+            "difficulty": "EASY",
+            "subject": "Algorithms",
+            "tags": [
+              "graphs",
+              "shortest-path"
+            ]
+          }
+        ],
+        "maxScore": 40
+      },
+      "score": 0,
+      "maxScore": 40,
+      "riskScore": 0,
+      "violationCount": 0,
+      "reviewStatus": "SUSPICIOUS",
+      "reviewComment": "Auto-submitted due to timer expiration or maximum violation threshold.",
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "consentAt": "2026-12-10T16:09:32.825Z",
+      "systemCheckResult": {
+        "browserOk": true,
+        "networkLatencyMs": 16,
+        "fullscreenCapable": true,
+        "cameraOk": "waived",
+        "faceOk": "waived",
+        "micOk": "waived"
+      },
+      "receiptId": "EG-EFB3A6B8",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.8059.12 Safari/537.36",
+      "activeSessionToken": "f20e86de2506849c309c5cee5e743065",
+      "currentQuestionNo": 1,
+      "lastHeartbeatAt": "2026-12-10T16:09:32.825Z"
     }
   ],
   "answers": [
@@ -5951,11 +6450,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 85000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
       "gradeHistory": []
     },
     {
@@ -5968,11 +6467,11 @@
       "markedForReview": true,
       "visited": true,
       "timeSpentMs": 97000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
       "gradeHistory": []
     },
     {
@@ -5985,11 +6484,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 109000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
       "gradeHistory": []
     },
     {
@@ -6002,11 +6501,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 85000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -0.5,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect (-0.5 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
       "gradeHistory": []
     },
     {
@@ -6019,11 +6518,11 @@
       "markedForReview": true,
       "visited": true,
       "timeSpentMs": 97000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
       "gradeHistory": []
     },
     {
@@ -6036,11 +6535,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 109000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
       "gradeHistory": []
     },
     {
@@ -6053,11 +6552,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 121000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
       "gradeHistory": []
     },
     {
@@ -6070,11 +6569,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 133000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": 0,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
       "gradeHistory": []
     },
     {
@@ -6087,11 +6586,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 85000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": 0,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -6104,11 +6603,11 @@
       "markedForReview": true,
       "visited": true,
       "timeSpentMs": 97000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -6121,11 +6620,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 109000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -0.5,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect (-0.5 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -6138,11 +6637,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 121000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -6155,11 +6654,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 133000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": -1,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Incorrect selection (-1 penalty).",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -6172,11 +6671,11 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 145000,
-      "awardedMarks": null,
-      "autoGraded": false,
+      "awardedMarks": 0,
+      "autoGraded": true,
       "graderId": null,
-      "feedback": null,
-      "gradedAt": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
       "gradeHistory": []
     },
     {
@@ -7631,11 +8130,461 @@
       "markedForReview": false,
       "visited": true,
       "timeSpentMs": 819,
+      "awardedMarks": 4,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Correct option selected.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-d34ac89f4795",
+      "attemptId": "att-live-1",
+      "questionId": "q-22",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-e92dc5c86e51",
+      "attemptId": "att-live-1",
+      "questionId": "q-01",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-9c8435f2aafb",
+      "attemptId": "att-live-1",
+      "questionId": "q-15",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-da29f4efbe1b",
+      "attemptId": "att-live-1",
+      "questionId": "q-28",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-b6782d8f33f2",
+      "attemptId": "att-live-1",
+      "questionId": "q-34",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.003Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-5334880934dc",
+      "attemptId": "att-live-1",
+      "questionId": "q-40",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
       "awardedMarks": null,
       "autoGraded": false,
       "graderId": null,
       "feedback": null,
       "gradedAt": null,
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-8d49e9e07bc0",
+      "attemptId": "att-live-2",
+      "questionId": "q-06",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-d724f2ba0989",
+      "attemptId": "att-live-2",
+      "questionId": "q-28",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-fd87a6372b38",
+      "attemptId": "att-live-2",
+      "questionId": "q-40",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": null,
+      "autoGraded": false,
+      "graderId": null,
+      "feedback": null,
+      "gradedAt": null,
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-66df0d7560da",
+      "attemptId": "att-live-2",
+      "questionId": "q-34",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.013Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-15b84a38e817",
+      "attemptId": "att-live-3",
+      "questionId": "q-40",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": null,
+      "autoGraded": false,
+      "graderId": null,
+      "feedback": null,
+      "gradedAt": null,
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-32c77563a360",
+      "attemptId": "att-live-3",
+      "questionId": "q-34",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-df1b72e5a0bc",
+      "attemptId": "att-live-3",
+      "questionId": "q-28",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.019Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-fe334bd100cd",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-22",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-ee519f8ad4a4",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-16",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-e5a2fb7b83f1",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-15",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-767ba1b5628f",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-02",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-3ea7eba7dba5",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-11",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-4e7938712209",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-28",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-603ddf9d69fd",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-34",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-10T14:39:00.026Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-a24ef4b9d2c7",
+      "attemptId": "att-3792b848d791",
+      "questionId": "q-40",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": null,
+      "autoGraded": false,
+      "graderId": null,
+      "feedback": null,
+      "gradedAt": null,
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-f5b00662b46c",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-04",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-8b5ac8a63cd8",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-02",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-74dd480580af",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-15",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-eae32336f30b",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-22",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-f1c7ce6d3769",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-06",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-fbf4d37309c2",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-01",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-0dfced021e08",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-40",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": null,
+      "autoGraded": false,
+      "graderId": null,
+      "feedback": null,
+      "gradedAt": null,
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-183f7c86d3f1",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-28",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
+      "gradeHistory": []
+    },
+    {
+      "id": "ans-8f7ab91b915b",
+      "attemptId": "att-4d0cb6741c61",
+      "questionId": "q-34",
+      "response": null,
+      "markedForReview": false,
+      "visited": false,
+      "timeSpentMs": 0,
+      "awardedMarks": 0,
+      "autoGraded": true,
+      "graderId": null,
+      "feedback": "Unanswered.",
+      "gradedAt": "2026-12-11T06:01:00.004Z",
       "gradeHistory": []
     }
   ],
@@ -8079,6 +9028,1781 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud-212a18056ff0",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:12:34.851Z"
+    },
+    {
+      "id": "aud-5fe08959de51",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:12:04.331Z"
+    },
+    {
+      "id": "aud-131ee1e7da3b",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.351Z"
+    },
+    {
+      "id": "aud-91a9c2b23b3c",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.296Z"
+    },
+    {
+      "id": "aud-1cb266d6775e",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_STUDENT_REMOVED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "removedUserId": "usr-d1d2633e86ac"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.281Z"
+    },
+    {
+      "id": "aud-9d10e35c4480",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796969436775"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.267Z"
+    },
+    {
+      "id": "aud-c4917c4dcce6",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.134Z"
+    },
+    {
+      "id": "aud-d20d82c63904",
+      "actorId": "usr-9a88636ae59a",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-9a88636ae59a",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:37.007Z"
+    },
+    {
+      "id": "aud-a56fa59db98e",
+      "actorId": "usr-e6c15fa20a8f",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-e6c15fa20a8f",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.889Z"
+    },
+    {
+      "id": "aud-7daa60922c3e",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.770Z"
+    },
+    {
+      "id": "aud-6e07903c656e",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-9dbb74c426de",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 40,
+        "riskScore": 0,
+        "receiptId": "EG-BDB3B9C2"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.755Z"
+    },
+    {
+      "id": "aud-225955c7b128",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-9dbb74c426de",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-11T06:10:36.692Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.707Z"
+    },
+    {
+      "id": "aud-7ee7b331e679",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.671Z"
+    },
+    {
+      "id": "aud-f68f27950d46",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.546Z"
+    },
+    {
+      "id": "aud-913e9d62f112",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:10:36.418Z"
+    },
+    {
+      "id": "aud-b67dab887c49",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "2409:40d4:2b:44d4:bc94:dcad:5305:e215",
+      "createdAt": "2026-12-11T06:08:40.364Z"
+    },
+    {
+      "id": "aud-e2b76d521a83",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:07:28.155Z"
+    },
+    {
+      "id": "aud-f690324bd221",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:06:54.996Z"
+    },
+    {
+      "id": "aud-36645183650c",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.959Z"
+    },
+    {
+      "id": "aud-2f480ad78f99",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "PERFORMANCE_GRAPHS_PDF_EXPORTED",
+      "entity": "Exam",
+      "entityId": "exam-os-final",
+      "before": null,
+      "after": {
+        "totalStudents": 8,
+        "examTitle": "CS204: Operating Systems & Concurrency Final"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.895Z"
+    },
+    {
+      "id": "aud-371c42dff960",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_STUDENT_REMOVED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "removedUserId": "usr-186b3218b9ab"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.879Z"
+    },
+    {
+      "id": "aud-dd61bf077f84",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796969148384"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.864Z"
+    },
+    {
+      "id": "aud-d0618c0388e9",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.739Z"
+    },
+    {
+      "id": "aud-745b206a93c1",
+      "actorId": "usr-4794e67e192f",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-4794e67e192f",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.614Z"
+    },
+    {
+      "id": "aud-e6aa20036163",
+      "actorId": "usr-1b46dcc5ed0e",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-1b46dcc5ed0e",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.496Z"
+    },
+    {
+      "id": "aud-f102ccb34936",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.378Z"
+    },
+    {
+      "id": "aud-6c35b7b04d57",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-5acd64a9e1be",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 42,
+        "riskScore": 0,
+        "receiptId": "EG-29E65D86"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.363Z"
+    },
+    {
+      "id": "aud-aa9489e9d0d7",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-5acd64a9e1be",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-11T06:05:48.297Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.312Z"
+    },
+    {
+      "id": "aud-c9ec794a003d",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.275Z"
+    },
+    {
+      "id": "aud-1440fcfcdb5d",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.155Z"
+    },
+    {
+      "id": "aud-b08b1c430e35",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:05:48.007Z"
+    },
+    {
+      "id": "aud-a7f2164741f3",
+      "actorId": null,
+      "actorName": "Scheduled Auto-Submit Worker",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-4d0cb6741c61",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 40,
+        "riskScore": 0,
+        "receiptId": "EG-EFB3A6B8"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-11T06:01:00.010Z"
+    },
+    {
+      "id": "aud-c8bd8e536d8c",
+      "actorId": "usr-student-2",
+      "actorName": "Priya Nair",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-2",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:28:23.026Z"
+    },
+    {
+      "id": "aud-653622b1300a",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 0,
+        "existingUsersEnrolled": 4,
+        "batchesAssigned": [
+          "CS-301 Evening Batch",
+          "CS-301 Honors Section"
+        ],
+        "accommodationsApplied": 2,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:28:20.917Z"
+    },
+    {
+      "id": "aud-2557633fe293",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:27:50.750Z"
+    },
+    {
+      "id": "aud-9e357421fde8",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:25:44.483Z"
+    },
+    {
+      "id": "aud-7daaaca9416f",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:24:11.470Z"
+    },
+    {
+      "id": "aud-7cd2c019888f",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_STUDENT_REMOVED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "removedUserId": "usr-8b78048ed1b2"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.883Z"
+    },
+    {
+      "id": "aud-ffb1dc01e910",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796919775384"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.870Z"
+    },
+    {
+      "id": "aud-aa924f958b00",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.747Z"
+    },
+    {
+      "id": "aud-0deee862e09a",
+      "actorId": "usr-20f1afe2580d",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-20f1afe2580d",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.620Z"
+    },
+    {
+      "id": "aud-e966d05a12a3",
+      "actorId": "usr-91e6beb26a89",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-91e6beb26a89",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.499Z"
+    },
+    {
+      "id": "aud-a834ad49b0e4",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.374Z"
+    },
+    {
+      "id": "aud-83f78fe7b447",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-6a34c122e7e1",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 40,
+        "riskScore": 0,
+        "receiptId": "EG-660A346E"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.359Z"
+    },
+    {
+      "id": "aud-93307fe7f95c",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-6a34c122e7e1",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T16:22:55.297Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.312Z"
+    },
+    {
+      "id": "aud-ed22ca993485",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.275Z"
+    },
+    {
+      "id": "aud-e39ba889e03d",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.154Z"
+    },
+    {
+      "id": "aud-81cb0d9127bd",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:22:55.028Z"
+    },
+    {
+      "id": "aud-750de814a414",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_STUDENT_REMOVED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "removedUserId": "usr-afb07a688df0"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:56.291Z"
+    },
+    {
+      "id": "aud-2c4a3831bf29",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796919055759"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:56.276Z"
+    },
+    {
+      "id": "aud-9bcba7f2734b",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:56.145Z"
+    },
+    {
+      "id": "aud-449b7cfb91eb",
+      "actorId": "usr-19bb7c0c45cf",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-19bb7c0c45cf",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:56.015Z"
+    },
+    {
+      "id": "aud-a9e48dfb4f70",
+      "actorId": "usr-52b9e0884d6a",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-52b9e0884d6a",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.890Z"
+    },
+    {
+      "id": "aud-5279ed9a6f4e",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.753Z"
+    },
+    {
+      "id": "aud-2e298d52f9a9",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-05c656917e2b",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 40,
+        "riskScore": 0,
+        "receiptId": "EG-97689D44"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.733Z"
+    },
+    {
+      "id": "aud-be9d47f8f164",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-05c656917e2b",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T16:10:55.674Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.689Z"
+    },
+    {
+      "id": "aud-2b6b16be5642",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.652Z"
+    },
+    {
+      "id": "aud-42edaf2037f4",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.529Z"
+    },
+    {
+      "id": "aud-03c40a0f328e",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:10:55.378Z"
+    },
+    {
+      "id": "aud-02dc240da100",
+      "actorId": "usr-student-2",
+      "actorName": "Priya Nair",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-4d0cb6741c61",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 2,
+        "consentAt": "2026-12-10T16:09:32.825Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:09:32.832Z"
+    },
+    {
+      "id": "aud-4f29992925cc",
+      "actorId": "usr-student-2",
+      "actorName": "Priya Nair",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-2",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:09:31.384Z"
+    },
+    {
+      "id": "aud-bbf905584a98",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T16:05:07.043Z"
+    },
+    {
+      "id": "aud-0c5f92116ba8",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 4,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "CS-301 Evening Batch",
+          "CS-301 Honors Section"
+        ],
+        "accommodationsApplied": 2,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:59:54.967Z"
+    },
+    {
+      "id": "aud-d1fe0b868c56",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:58:59.664Z"
+    },
+    {
+      "id": "aud-34af6f775a54",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:57:15.981Z"
+    },
+    {
+      "id": "aud-00cf08fbbc14",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_STUDENT_REMOVED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "removedUserId": "usr-2bb31f4bc1d9"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:06.077Z"
+    },
+    {
+      "id": "aud-3569751ac930",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796918105465"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:06.062Z"
+    },
+    {
+      "id": "aud-4a188cee2d31",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.917Z"
+    },
+    {
+      "id": "aud-63e4dc208f8e",
+      "actorId": "usr-ed29278cfc45",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-ed29278cfc45",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.764Z"
+    },
+    {
+      "id": "aud-38891b695b5a",
+      "actorId": "usr-4c4a2bd77e90",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-4c4a2bd77e90",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.621Z"
+    },
+    {
+      "id": "aud-c36e469938c2",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.460Z"
+    },
+    {
+      "id": "aud-b54bae0389cb",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-1f615b95d41e",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 42,
+        "riskScore": 0,
+        "receiptId": "EG-9FA8A05C"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.444Z"
+    },
+    {
+      "id": "aud-d233ce04e835",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-1f615b95d41e",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T15:55:05.361Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.380Z"
+    },
+    {
+      "id": "aud-3b513d77f7a5",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.330Z"
+    },
+    {
+      "id": "aud-fed4d9a13b29",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.193Z"
+    },
+    {
+      "id": "aud-d24f6ff5d5d7",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:55:05.010Z"
+    },
+    {
+      "id": "aud-b0cf6dd84343",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "EXAM_ROSTER_CSV_IMPORTED",
+      "entity": "Exam",
+      "entityId": "exam-dsa-live",
+      "before": null,
+      "after": {
+        "createdUsers": 1,
+        "existingUsersEnrolled": 0,
+        "batchesAssigned": [
+          "Test CSV Batch 1796917992692"
+        ],
+        "accommodationsApplied": 1,
+        "skippedCount": 0
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:13.199Z"
+    },
+    {
+      "id": "aud-2b542b9626de",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:13.070Z"
+    },
+    {
+      "id": "aud-7bd7d81ea501",
+      "actorId": "usr-415cc248f019",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-415cc248f019",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.939Z"
+    },
+    {
+      "id": "aud-5bf4644d69ea",
+      "actorId": "usr-91f2b0b96fa7",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-91f2b0b96fa7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.812Z"
+    },
+    {
+      "id": "aud-cd97f6e00911",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.688Z"
+    },
+    {
+      "id": "aud-edef23a5f24c",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-e7429b20dc67",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 42,
+        "riskScore": 0,
+        "receiptId": "EG-493CEF66"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.668Z"
+    },
+    {
+      "id": "aud-114456a53767",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-e7429b20dc67",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T15:53:12.605Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.623Z"
+    },
+    {
+      "id": "aud-d032e3fdb266",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.579Z"
+    },
+    {
+      "id": "aud-ffd6d6e6bddf",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.455Z"
+    },
+    {
+      "id": "aud-075c70c63754",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:53:12.282Z"
+    },
+    {
+      "id": "aud-37ad22cdbca5",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:52.179Z"
+    },
+    {
+      "id": "aud-264903a87399",
+      "actorId": "usr-d89ba3a4c124",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-d89ba3a4c124",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:52.051Z"
+    },
+    {
+      "id": "aud-2411ae1928bc",
+      "actorId": "usr-a92c24f01d99",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-a92c24f01d99",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.926Z"
+    },
+    {
+      "id": "aud-3518260f5696",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.790Z"
+    },
+    {
+      "id": "aud-8047572f7017",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-acbeb90ac6c9",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 42,
+        "riskScore": 0,
+        "receiptId": "EG-084D2ABD"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.770Z"
+    },
+    {
+      "id": "aud-22b5d6462417",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-acbeb90ac6c9",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T15:48:51.693Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.717Z"
+    },
+    {
+      "id": "aud-d204278ca050",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.670Z"
+    },
+    {
+      "id": "aud-7ee2bebb2568",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.543Z"
+    },
+    {
+      "id": "aud-368aee97771d",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:48:51.403Z"
+    },
+    {
+      "id": "aud-e41a89a2ce50",
+      "actorId": "usr-6efba1382a88",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-6efba1382a88",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.693Z"
+    },
+    {
+      "id": "aud-b5b918c1dda6",
+      "actorId": "usr-91ff862e0349",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-91ff862e0349",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.577Z"
+    },
+    {
+      "id": "aud-e28911d4866e",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.460Z"
+    },
+    {
+      "id": "aud-8b4dfd03ce10",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-3b8ae2041004",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 40,
+        "riskScore": 0,
+        "receiptId": "EG-4F6237F6"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.442Z"
+    },
+    {
+      "id": "aud-73462d2d3271",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-3b8ae2041004",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T15:07:16.384Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.398Z"
+    },
+    {
+      "id": "aud-56544c9e952e",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.363Z"
+    },
+    {
+      "id": "aud-bc9c00e74b66",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.242Z"
+    },
+    {
+      "id": "aud-b85d6cadc049",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:07:16.113Z"
+    },
+    {
+      "id": "aud-ca96d04eb171",
+      "actorId": "usr-student-2",
+      "actorName": "Priya Nair",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-2",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:04:53.368Z"
+    },
+    {
+      "id": "aud-0d0ace18e04c",
+      "actorId": "usr-teacher-1",
+      "actorName": "Prof. Marcus Chen",
+      "actorRole": "TEACHER",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-teacher-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:04:45.552Z"
+    },
+    {
+      "id": "aud-7e4b98ddffba",
+      "actorId": "usr-ed7fc8a41d93",
+      "actorName": "Liam Student Test",
+      "actorRole": "STUDENT",
+      "action": "STUDENT_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-ed7fc8a41d93",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.876Z"
+    },
+    {
+      "id": "aud-df6803ca5715",
+      "actorId": "usr-881022730583",
+      "actorName": "Prof. Maya Test",
+      "actorRole": "TEACHER",
+      "action": "TEACHER_REGISTERED",
+      "entity": "User",
+      "entityId": "usr-881022730583",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.760Z"
+    },
+    {
+      "id": "aud-1b4a83343a4f",
+      "actorId": null,
+      "actorName": "Data Retention Worker",
+      "actorRole": "SYSTEM",
+      "action": "RETENTION_CLEANUP",
+      "entity": "Media",
+      "entityId": "retention-30d",
+      "before": null,
+      "after": {
+        "deletedSnapshots": 1,
+        "deletedEvents": 0,
+        "retentionDays": 30
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.645Z"
+    },
+    {
+      "id": "aud-bbbb0eb8299f",
+      "actorId": null,
+      "actorName": "ExamGuard Deadline Guard",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-eba02bebc0cf",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 0,
+        "maxScore": 42,
+        "riskScore": 0,
+        "receiptId": "EG-60C78EE9"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.626Z"
+    },
+    {
+      "id": "aud-7c89ca360f0b",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "ATTEMPT_STARTED",
+      "entity": "Attempt",
+      "entityId": "att-eba02bebc0cf",
+      "before": null,
+      "after": {
+        "examId": "exam-dsa-live",
+        "attemptNo": 1,
+        "consentAt": "2026-12-10T15:02:08.566Z"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.582Z"
+    },
+    {
+      "id": "aud-d8c00662f312",
+      "actorId": "usr-admin-1",
+      "actorName": "Dr. Elena Vance",
+      "actorRole": "ADMIN",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-admin-1",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.545Z"
+    },
+    {
+      "id": "aud-1807e5a3e378",
+      "actorId": "usr-student-6",
+      "actorName": "Maya Lin",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-6",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.425Z"
+    },
+    {
+      "id": "aud-c79c3d57c532",
+      "actorId": "usr-student-7",
+      "actorName": "Daniel Okafor",
+      "actorRole": "STUDENT",
+      "action": "LOGIN_SUCCESS",
+      "entity": "User",
+      "entityId": "usr-student-7",
+      "before": null,
+      "after": null,
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T15:02:08.299Z"
+    },
+    {
+      "id": "aud-251591e360da",
+      "actorId": null,
+      "actorName": "Scheduled Auto-Submit Worker",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-3792b848d791",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": 4,
+        "maxScore": 42,
+        "riskScore": 63,
+        "receiptId": "EG-21A1FDE1"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T14:39:00.029Z"
+    },
+    {
+      "id": "aud-26c895e904cb",
+      "actorId": null,
+      "actorName": "Scheduled Auto-Submit Worker",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-live-3",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": -3.5,
+        "maxScore": 42,
+        "riskScore": 61,
+        "receiptId": "EG-751250DA"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T14:39:00.022Z"
+    },
+    {
+      "id": "aud-c62e4ba9bbbd",
+      "actorId": null,
+      "actorName": "Scheduled Auto-Submit Worker",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-live-2",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": -3.5,
+        "maxScore": 40,
+        "riskScore": 36,
+        "receiptId": "EG-820C5E46"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T14:39:00.016Z"
+    },
+    {
+      "id": "aud-0975ad51bc5e",
+      "actorId": null,
+      "actorName": "Scheduled Auto-Submit Worker",
+      "actorRole": "SYSTEM",
+      "action": "ATTEMPT_AUTO_SUBMITTED",
+      "entity": "Attempt",
+      "entityId": "att-live-1",
+      "before": null,
+      "after": {
+        "status": "AUTO_SUBMITTED",
+        "score": -3,
+        "maxScore": 40,
+        "riskScore": 3,
+        "receiptId": "EG-117899D1"
+      },
+      "ip": "127.0.0.1",
+      "createdAt": "2026-12-10T14:39:00.008Z"
+    },
     {
       "id": "aud-a62cec8fb3b4",
       "actorId": "usr-admin-1",
@@ -8551,6 +11275,262 @@
     "8f03a5331358517400a8d755b21c11eec2a8aff50cbb9dd4f9646049202b4cedc89d29c6": {
       "userId": "usr-admin-1",
       "expiresAt": "2026-12-13T11:00:49.096Z"
+    },
+    "eba33abebe9dfffa2d1411c181cb0c31ee9c21d428fd90d65ae960c56626e5540ac8ad3e": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T15:02:08.296Z"
+    },
+    "6b1d1703deddc724eb3fd303bd5bf714eb2823ae325a8b372edf40fe66445d3ec62523ff": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T15:02:08.422Z"
+    },
+    "39bc6a354e7de29331cde2cb2a9a019db13e13eed59da7af117e9f4c3a48b39a0c9170da": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T15:02:08.542Z"
+    },
+    "93892105daa0e6c72314837c7458e13b9a0860aada8eca44f26b818a271fe83fe8c7ee63": {
+      "userId": "usr-881022730583",
+      "expiresAt": "2026-12-17T15:02:08.763Z"
+    },
+    "0a9aa9d167a1b6687eb41d796f35f92008c7ad8a1d0048b89721e87595464fbcabfbb10b": {
+      "userId": "usr-ed7fc8a41d93",
+      "expiresAt": "2026-12-17T15:02:08.879Z"
+    },
+    "a2966f7deb5837822d32d9b7fd0adf5ddf931cc874ee231622b8a258456c98a6a358e8e3": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:04:52.106Z"
+    },
+    "391982b43a5a1fe8731f50434de32dc4d8a1b908402f66288298b5c066f5ae3f5ca89d17": {
+      "userId": "usr-student-2",
+      "expiresAt": "2026-12-17T15:04:53.364Z"
+    },
+    "19a9d674cc4066b445b3a5f659a1c8e3d98c78850d2e94b694747774d76d189469ac9917": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T15:07:16.109Z"
+    },
+    "bdd8af7e17dcfea5efd647055c5e493ad65c1a88cf93289de075ed901f0189eff43197be": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T15:07:16.239Z"
+    },
+    "a05cad1129bc8cbd8cad49a89f24ee30589cb62a9935b11ebc56ee62a30ab5088b85d61b": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T15:07:16.360Z"
+    },
+    "a5eef71bd3d479813eaa069060dc0ff1abb27725c4513ce3b058da25d0787c3177942aef": {
+      "userId": "usr-91ff862e0349",
+      "expiresAt": "2026-12-17T15:07:16.580Z"
+    },
+    "2960e80cc9f4898be3c66945f19796f3e558bc19e602dac54ce984d2dd6e380e1e4e634f": {
+      "userId": "usr-6efba1382a88",
+      "expiresAt": "2026-12-17T15:07:16.697Z"
+    },
+    "2eedea98fd3082e0f00fc1f12d9d3eea554ac46994b6331d9e518c6d16be2a69d25db0e1": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T15:48:51.398Z"
+    },
+    "ad817e3f0a442dab076f7cfb7644de7028b6c8c1d33900cf1efe5d1cac687ed2bf57333b": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T15:48:51.539Z"
+    },
+    "77665a58589af0cb190ca5cc23abb7783171d99b7c43e2b89872e304fb72c088dd443cc4": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T15:48:51.667Z"
+    },
+    "174a195df36780f9031d068733cc5ccb51dc5f7856fa693b273a8923aa0a1d80791a6343": {
+      "userId": "usr-a92c24f01d99",
+      "expiresAt": "2026-12-17T15:48:51.930Z"
+    },
+    "298efb330cbbb1b02fd22d91686597ab3e524082718f3913e4b40209334852f13c761227": {
+      "userId": "usr-d89ba3a4c124",
+      "expiresAt": "2026-12-17T15:48:52.054Z"
+    },
+    "5143f358074ef6ed2043206828d43b967de931066fc44d6f396522231081dc45283ee732": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:48:52.176Z"
+    },
+    "d4beed5c8e00cf61588c95b624fd4a8468f9a852283d5c678747491b37620af60ea94f41": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T15:53:12.279Z"
+    },
+    "f242570103bd8e5cdd7109a8ab036881a4f391f95ff47626de02398c27201696867b2189": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T15:53:12.452Z"
+    },
+    "036fbba0590f31de045798ffb7a4f3ce62c9e5970d1c8143e574ad615040039b39bad8e0": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T15:53:12.576Z"
+    },
+    "deeb0578eba889aa38f9a61a7b31c1ab753d74f8301826eb224b2f30f6802795d905d3c9": {
+      "userId": "usr-91f2b0b96fa7",
+      "expiresAt": "2026-12-17T15:53:12.820Z"
+    },
+    "b8420278ba5554c8c1ae3a9ce1755d27b49ea25eaf079e554f19c88e2a7f08540132a8b5": {
+      "userId": "usr-415cc248f019",
+      "expiresAt": "2026-12-17T15:53:12.943Z"
+    },
+    "9bdd617696cd572252e8a26754af48fee7abebe2a829987abc0d7c7500606a5c0ab6910d": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:53:13.067Z"
+    },
+    "9c7b12ced252e0851d00f9dbe890404c7a52b74a2cabfe5f465d738460439c8166be1f08": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T15:55:05.006Z"
+    },
+    "1699fe29bc1924835c3a75a13962f09e8744e98a9fe3a17ef167371c4914d222b4d8ca15": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T15:55:05.190Z"
+    },
+    "76dd621f8f0af8300ff839a1171974273817474fdedcd683ace6427ac92d06a6244d0d3b": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T15:55:05.324Z"
+    },
+    "026068914bc90a2184c0c5c1211fd8b8f685f9b45dddf80593a3676a501134255b25fad6": {
+      "userId": "usr-4c4a2bd77e90",
+      "expiresAt": "2026-12-17T15:55:05.626Z"
+    },
+    "4e1b6b1ed2444905194877a14bfa4b862e13233b630ab3197d6de1210bcf1c337970c542": {
+      "userId": "usr-ed29278cfc45",
+      "expiresAt": "2026-12-17T15:55:05.767Z"
+    },
+    "657d0682e441d61f5c0bf3aed4de3bc6ee4bdce4d231345c3ed3c587621a019de24edc87": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:55:05.914Z"
+    },
+    "b1c155e5f05481cccdd4abb2e2063c9c11f20306378042dfc1d9768ade64498e28ce2b84": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:57:15.977Z"
+    },
+    "7f25f5d3d8f6f67b60e152b47c9a75d2af64da429b2f5e989613a629d79e5070cf0ce0cb": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T15:58:59.661Z"
+    },
+    "2f3c2672ffb3ad2e0225b5f916f01861f9e0251edaac62a5ea4b953d323ef5d95d403e94": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T16:05:07.039Z"
+    },
+    "b9de63a2e514c5bd2fb641db8d5a54ec9d1afb92e7e985f62abc4a0bcb8a4fd753bad037": {
+      "userId": "usr-student-2",
+      "expiresAt": "2026-12-17T16:09:31.381Z"
+    },
+    "e15d7d6dc1a9b278fdd1ef0a4380d66775fbe7a798cafcd31d491cd34543f2b0639cc5a7": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T16:10:55.374Z"
+    },
+    "b8a7d025a6f8d5b621087029e36d248d46bf44a2cc7109a67d4c7a136617ea58010d5dcf": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T16:10:55.525Z"
+    },
+    "feee73d4ef19fadf0a57339eeedb48d09e4a9bd0ec6ad11c52307cd89d8431c5bb20b1e4": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T16:10:55.648Z"
+    },
+    "3dc5ad7428314c67fcfc98d91c10b3fea6e3f72df15a859eda2f2dfda0dac6c33cf70c38": {
+      "userId": "usr-52b9e0884d6a",
+      "expiresAt": "2026-12-17T16:10:55.894Z"
+    },
+    "9adab11baf703cc3efc7f27e5617d5519933d1923bf9530344da67453cd5277e73d06085": {
+      "userId": "usr-19bb7c0c45cf",
+      "expiresAt": "2026-12-17T16:10:56.019Z"
+    },
+    "9a1c9a7d0148c8dc8c6ce8473906b431652fa91646a56504bfe11299b70ec60a80a56102": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T16:10:56.141Z"
+    },
+    "2ea7363ccc27d6ea4b2575434a79c373a4623d11037c7bd851cec26fbad0b7523c650d47": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-17T16:22:55.024Z"
+    },
+    "ab038a40b0d30b1f7b0e378e3081b87a7049576988cdc822ec97b482a7b6f0d64d767720": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-17T16:22:55.150Z"
+    },
+    "ea5325edda28afb70247a4a205a3bc431c24e1c77a1fef5ed6b67d0ee8ea2c301fc7a342": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-17T16:22:55.271Z"
+    },
+    "a83e3ff98fb7b3476a63fda23aeca5c3a237d7aa6277b866e482be85280d84f534d337d7": {
+      "userId": "usr-91e6beb26a89",
+      "expiresAt": "2026-12-17T16:22:55.502Z"
+    },
+    "add5dbb54bd3d4c603e403eb8605a3ad911ea1bdc0f7921c44538f1b2575d92512d45a2b": {
+      "userId": "usr-20f1afe2580d",
+      "expiresAt": "2026-12-17T16:22:55.624Z"
+    },
+    "3f85bc77c6d24ff137e99e4964cf1ba8eacfe81b7ffacb05d714211d2699559fa8926b07": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T16:22:55.743Z"
+    },
+    "f459bb80b9b42bbdd14633afbfd6e8d84c34fe8a12bd694911a7ee97b7d2ea34139b2de6": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T16:24:11.461Z"
+    },
+    "6cfbfd7478d43743bd1695559fb4c57583cb394ea6ab2a97bbd250dad2f6828e069752da": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-17T16:25:44.480Z"
+    },
+    "2ccb13990acbb9bdfa5caaa94a35e561cd99593f4a9f25bb8802dd287ab59444e7f7dec6": {
+      "userId": "usr-student-2",
+      "expiresAt": "2026-12-17T16:28:23.020Z"
+    },
+    "400792ca2823d0e6433212c358cc8b654a3fff4d802c0f39aab38a261bd160f1a4a87d23": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-18T06:05:48.003Z"
+    },
+    "6ef4a2f251c4a4870a180990a77e55b302a0e2ac40469c7e7c4d8b3acf1a39ae71f2d9aa": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-18T06:05:48.151Z"
+    },
+    "f1b4694508aad04417a00d3c724f6e8312b8da9d8517d1a532852747f1fc0b96b5ef16ca": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-18T06:05:48.272Z"
+    },
+    "5985f3a4a47af4a4fb7a44208994c3dd4d93010e31b98fa3e23051f6074282592aac44a4": {
+      "userId": "usr-1b46dcc5ed0e",
+      "expiresAt": "2026-12-18T06:05:48.499Z"
+    },
+    "6d2cda6f06804a0657b48ea343015a719a172cb81259bfb2ad59f4ecb1ee064a47317eae": {
+      "userId": "usr-4794e67e192f",
+      "expiresAt": "2026-12-18T06:05:48.618Z"
+    },
+    "06adf16d4d5dd9e375004251dd1129e1e996333308bf1466d7882a6a196a5f98ad978a93": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-18T06:05:48.735Z"
+    },
+    "a612f74fccc51ca0bc5010816aaeb0f341758e0915dca1ebd8e6916abdbcc5a84a3c692d": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-18T06:06:54.992Z"
+    },
+    "8f51dca9727899ab2ca6e03454ca7547a6cc1338a5597809d5d6fe2ff5682f44a6ca1002": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-18T06:08:40.359Z"
+    },
+    "5b0387a265e86e8d9a6f04a4f592023da68d3ccaa885c6886b0a31278c2236fc49438df5": {
+      "userId": "usr-student-7",
+      "expiresAt": "2026-12-18T06:10:36.414Z"
+    },
+    "65b923c2ffef14aa0bff6cd27824a923869d75c649556653d2f598ce2076ea4a70a773b4": {
+      "userId": "usr-student-6",
+      "expiresAt": "2026-12-18T06:10:36.542Z"
+    },
+    "230e5aefd6f3beda01f2823fe345a8e9f6f65707f9b371655ba9ee175aae4b490c156d13": {
+      "userId": "usr-admin-1",
+      "expiresAt": "2026-12-18T06:10:36.668Z"
+    },
+    "7e2a628f644ccbf2dec81293fcaf43cc94f5e41e2f7847ce4babccee3de176e7e7ea2f4a": {
+      "userId": "usr-e6c15fa20a8f",
+      "expiresAt": "2026-12-18T06:10:36.893Z"
+    },
+    "2800c2cfc7609d9547fd8fa3e5d8347e01f5615a121493c5dc4c962de39df75fd2d6c14e": {
+      "userId": "usr-9a88636ae59a",
+      "expiresAt": "2026-12-18T06:10:37.011Z"
+    },
+    "f73dba7b9a955dd00aae7d7b098242304e712d8f6de45254e7086548b87d8eea7fc9fbca": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-18T06:10:37.131Z"
+    },
+    "f2876899241b9647c66daf106f2ae46c2991286409a5ead938dbff28d99948c4552ee41e": {
+      "userId": "usr-teacher-1",
+      "expiresAt": "2026-12-18T06:12:04.324Z"
     }
   },
   "passwordResetTokens": {}

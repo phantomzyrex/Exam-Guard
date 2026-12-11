@@ -2,9 +2,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", Georgia, ui-serif, serif;
+  --font-serif: "Lora", Georgia, ui-serif, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-charcoal: #192024;
+  --color-charcoal-btn: #191f26;
+  --color-mint: #47e2b5;
+  --color-mint-deep: #0e7c5d;
 }
 
 @layer base {

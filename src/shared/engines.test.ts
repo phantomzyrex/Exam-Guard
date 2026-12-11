@@ -5,6 +5,7 @@ import { generateFrozenPaper, seededShuffle } from './shuffle';
 import { calculateRiskScore } from './risk';
 import { computeAttemptTimer } from './timer';
 import { detectWrongAnswerSimilarity } from './similarity';
+import { evaluateMathExpression } from './calculator';
 import { PROCTOR_PRESETS } from './constants';
 import type { Exam, Question } from './types';
 
@@ -225,3 +226,28 @@ test('detectWrongAnswerSimilarity flags identical wrong answer pairs with caveat
   assert.equal(pairs[0].jaccardWrongIndex, 1);
   assert.match(pairs[0].caveat, /Indicator only/i);
 });
+
+test('evaluateMathExpression evaluates scientific expressions safely without eval', () => {
+  const r1 = evaluateMathExpression('sqrt(144) + 2^3');
+  assert.equal(r1.ok, true);
+  if (r1.ok) assert.equal(r1.value, 20);
+
+  const r2 = evaluateMathExpression('2(3 + 4) - 10 / 2');
+  assert.equal(r2.ok, true);
+  if (r2.ok) assert.equal(r2.value, 9);
+
+  const r3 = evaluateMathExpression('log2(1024) + log(100)');
+  assert.equal(r3.ok, true);
+  if (r3.ok) assert.equal(r3.value, 12);
+
+  const r4 = evaluateMathExpression('sin(pi / 2) + cos(0)');
+  assert.equal(r4.ok, true);
+  if (r4.ok) assert.ok(Math.abs(r4.value - 2) < 1e-9);
+
+  const divZero = evaluateMathExpression('5 / (2 - 2)');
+  assert.equal(divZero.ok, false);
+
+  const unsafe = evaluateMathExpression('process.exit(1)');
+  assert.equal(unsafe.ok, false);
+});
+

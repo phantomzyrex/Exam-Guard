@@ -167,7 +167,7 @@ export function AttemptResultPage() {
 
             {!r.released && (
               <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-[#0E7C5D] dark:text-[#47E2B5] shrink-0 mt-0.5" />
                 <div className="text-sm text-slate-700 dark:text-slate-300">
                   {r.message || 'Results are held until released by your instructor.'}
                 </div>
@@ -228,7 +228,7 @@ export function AttemptResultPage() {
                         <button
                           type="button"
                           onClick={() => setReEvalTarget({ answerId: q.answerId!, questionNo: q.questionNo })}
-                          className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[#0E7C5D] dark:text-[#47E2B5] hover:underline font-medium cursor-pointer"
                         >
                           <MessageSquarePlus className="w-3.5 h-3.5" />
                           Request Re-Evaluation
@@ -257,7 +257,7 @@ export function AttemptResultPage() {
                       </div>
                     )}
                     {q.reEvaluation && (
-                      <div className="pt-1 text-blue-700 dark:text-blue-400">
+                      <div className="pt-1 text-[#0E7C5D] dark:text-[#47E2B5]">
                         Re-evaluation status: <strong>{q.reEvaluation.status}</strong>
                         {q.reEvaluation.response ? ` — ${q.reEvaluation.response}` : ' (awaiting teacher response)'}
                       </div>

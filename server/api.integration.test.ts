@@ -185,4 +185,149 @@ test('ExamGuard API integration: auth, RBAC, anti-leakage, resume idempotency, d
   // Also verify direct scheduler function works idempotently
   const secondRun = runRetentionCleanup(30);
   assert.equal(secondRun.deletedSnapshots, 0);
+
+  // 8. Dual Sign-Up: Both TEACHER and STUDENT can register cleanly, while ADMIN self-registration is rejected
+  const uniqueSuffix = Date.now();
+  const teacherReg = await apiReq(baseUrl, '/api/auth/register', {
+    method: 'POST',
+    body: {
+      name: 'Prof. Maya Test',
+      email: `maya.teacher.${uniqueSuffix}@examguard.edu`,
+      password: 'Password@1234',
+      role: 'TEACHER',
+    },
+  });
+  assert.equal(teacherReg.status, 201);
+  assert.equal(teacherReg.json.user.role, 'TEACHER');
+  assert.ok(teacherReg.json.accessToken);
+
+  const studentReg = await apiReq(baseUrl, '/api/auth/register', {
+    method: 'POST',
+    body: {
+      name: 'Liam Student Test',
+      email: `liam.student.${uniqueSuffix}@examguard.edu`,
+      password: 'Password@1234',
+      role: 'STUDENT',
+    },
+  });
+  assert.equal(studentReg.status, 201);
+  assert.equal(studentReg.json.user.role, 'STUDENT');
+  assert.ok(studentReg.json.accessToken);
+
+  const adminEscalation = await apiReq(baseUrl, '/api/auth/register', {
+    method: 'POST',
+    body: {
+      name: 'Blocked Escalation',
+      email: `blocked.admin.${uniqueSuffix}@examguard.edu`,
+      password: 'Password@1234',
+      role: 'ADMIN',
+    },
+  });
+  assert.equal(adminEscalation.status, 400);
+
+  // 9. Exam Session Batch Roster & Bulk CSV Import + Removal (Teacher / Admin)
+  const teacherLogin = await apiReq(baseUrl, '/api/auth/login', {
+    method: 'POST',
+    body: { email: 'teacher@examguard.edu', password: 'Teacher@1234' },
+  });
+  assert.equal(teacherLogin.status, 200);
+  const teacherToken: string = teacherLogin.json.accessToken;
+
+  const rosterBefore = await apiReq(baseUrl, '/api/exams/exam-dsa-live/roster', { token: teacherToken });
+  assert.equal(rosterBefore.status, 200);
+  assert.ok(Array.isArray(rosterBefore.json.students));
+  assert.ok(Array.isArray(rosterBefore.json.allBatches));
+
+  // Student cannot access exam roster or bulk import
+  const forbiddenRoster = await apiReq(baseUrl, '/api/exams/exam-dsa-live/roster', { token: student5Token });
+  assert.equal(forbiddenRoster.status, 403);
+
+  const testBatchName = `Test CSV Batch ${uniqueSuffix}`;
+  const csvStudentEmail = `csv.student.${uniqueSuffix}@examguard.edu`;
+  const csvImportRes = await apiReq(baseUrl, '/api/exams/exam-dsa-live/roster/import-csv', {
+    method: 'POST',
+    token: teacherToken,
+    body: {
+      defaultBatchName: testBatchName,
+      csvText: `name,email,batch,extraTimePercent\nCSV Candidate,${csvStudentEmail},${testBatchName},20`,
+    },
+  });
+  assert.equal(csvImportRes.status, 201);
+  assert.equal(csvImportRes.json.createdUsers, 1);
+  assert.equal(csvImportRes.json.accommodationsApplied, 1);
+
+  const rosterAfter = await apiReq(baseUrl, '/api/exams/exam-dsa-live/roster', { token: teacherToken });
+  assert.equal(rosterAfter.status, 200);
+  const importedStudent = rosterAfter.json.students.find((s: any) => s.email === csvStudentEmail);
+  assert.ok(importedStudent);
+  assert.equal(importedStudent.accommodation?.extraTimePercent, 20);
+
+  // Remove imported student from exam roster
+  const removeRes = await apiReq(
+    baseUrl,
+    `/api/exams/exam-dsa-live/roster/students/${importedStudent.userId}`,
+    { method: 'DELETE', token: teacherToken }
+  );
+  assert.equal(removeRes.status, 200);
+
+  // 10. 4-Graph Student Performance Dataset & PDF Export
+  const perfDatasetRes = await apiReq(baseUrl, '/api/exams/exam-os-final/performance-dataset', { token: teacherToken });
+  assert.equal(perfDatasetRes.status, 200);
+  assert.ok(Array.isArray(perfDatasetRes.json.histogram) && perfDatasetRes.json.histogram.length === 10);
+  assert.ok(Array.isArray(perfDatasetRes.json.studentLeaderboard) && perfDatasetRes.json.studentLeaderboard.length > 0);
+  assert.ok(Array.isArray(perfDatasetRes.json.topicMastery) && perfDatasetRes.json.topicMastery.length > 0);
+  assert.ok(Array.isArray(perfDatasetRes.json.scatterPoints) && perfDatasetRes.json.scatterPoints.length > 0);
+
+  const forbiddenPerf = await apiReq(baseUrl, '/api/exams/exam-os-final/performance-dataset', { token: student5Token });
+  assert.equal(forbiddenPerf.status, 403);
+
+  // Valid 1x1 PNG data URL to verify real pdfkit image embedding + PDF binary header
+  const validPng =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  const pdfHttpRes = await fetch(`${baseUrl}/api/exams/exam-os-final/performance-report.pdf`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'ExamGuard',
+      Authorization: `Bearer ${teacherToken}`,
+    },
+    body: JSON.stringify({
+      graphs: { histogram: validPng, leaderboard: validPng, radar: validPng, scatter: validPng },
+    }),
+  });
+  assert.equal(pdfHttpRes.status, 200);
+  assert.match(pdfHttpRes.headers.get('content-type') || '', /application\/pdf/);
+  const pdfBuf = Buffer.from(await pdfHttpRes.arrayBuffer());
+  assert.equal(pdfBuf.subarray(0, 5).toString('ascii'), '%PDF-');
+  assert.ok(pdfBuf.length > 1000);
+
+  const badPdfRes = await apiReq(baseUrl, '/api/exams/exam-os-final/performance-report.pdf', {
+    method: 'POST',
+    token: teacherToken,
+    body: { graphs: { histogram: 'not-a-png', leaderboard: validPng, radar: validPng, scatter: validPng } },
+  });
+  assert.equal(badPdfRes.status, 400);
+
+  // Clean up test registered users & CSV test batch/records
+  const dbFinal = getDb();
+  const createdBatch = dbFinal.batches.find((b) => b.name === testBatchName);
+  dbFinal.users = dbFinal.users.filter(
+    (u) =>
+      u.id !== teacherReg.json.user.id &&
+      u.id !== studentReg.json.user.id &&
+      u.email !== csvStudentEmail
+  );
+  dbFinal.batchMembers = dbFinal.batchMembers.filter(
+    (bm) =>
+      bm.userId !== studentReg.json.user.id &&
+      bm.userId !== importedStudent.userId &&
+      (!createdBatch || bm.batchId !== createdBatch.id)
+  );
+  if (createdBatch) {
+    dbFinal.batches = dbFinal.batches.filter((b) => b.id !== createdBatch.id);
+    dbFinal.examAssignments = dbFinal.examAssignments.filter((ea) => ea.batchId !== createdBatch.id);
+  }
+  dbFinal.accommodations = dbFinal.accommodations.filter((ac) => ac.userId !== importedStudent.userId);
+  persistDb();
 });
+
